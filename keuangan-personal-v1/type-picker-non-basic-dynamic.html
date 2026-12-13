@@ -24,7 +24,7 @@
     }
     body {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       padding: 8px;
     }
@@ -32,7 +32,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 225px));
       justify-content: center;
-      align-items: center;
+      align-items: start;
       gap: 20px;
       width: 100%;
     }
@@ -60,12 +60,13 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: calc(100vh - 20px);
+      max-height: 255px;
       object-fit: contain;
     }
     @media (max-width: 599px) {
       body {
-        padding: 6px;
+        align-items: center;
+        padding: 4px;
       }
       .grid {
         grid-template-columns: repeat(2, auto);
@@ -75,8 +76,8 @@
       }
       .card img {
         width: auto;
-        max-width: calc(50vw - 14px);
-        max-height: calc((100vh - 22px) / 2);
+        max-width: calc(50vw - 10px);
+        max-height: calc((100vh - 16px) / 2);
       }
     }
   </style>
