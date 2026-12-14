@@ -9,9 +9,7 @@
     :root {
       color-scheme: light dark;
       --bg-canvas: #ffffff;
-      --fade-edge: rgba(255, 255, 255, 0.94);
-      --fade-zero: rgba(255, 255, 255, 0);
-      --btn-bg: rgba(255, 255, 255, 0.92);
+      --btn-bg: rgba(255, 255, 255, 0.94);
       --btn-border: rgba(20, 56, 32, 0.16);
       --btn-fg: #1b4328;
       --btn-shadow: 0 3px 10px rgba(15, 45, 24, 0.14);
@@ -21,10 +19,8 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --bg-canvas: #191919;
-        --fade-edge: rgba(25, 25, 25, 0.94);
-        --fade-zero: rgba(25, 25, 25, 0);
-        --btn-bg: rgba(42, 42, 42, 0.92);
-        --btn-border: rgba(255, 255, 255, 0.16);
+        --btn-bg: rgba(42, 42, 42, 0.94);
+        --btn-border: rgba(255, 255, 255, 0.18);
         --btn-fg: #e7efe9;
         --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
         --dot-idle: rgba(255, 255, 255, 0.24);
@@ -89,7 +85,6 @@
       max-height: calc(100vh - 28px);
       object-fit: contain;
     }
-    .edge-fade,
     .nav-btn,
     .dots {
       display: none;
@@ -147,29 +142,18 @@
         max-height: calc(100vh - 34px);
       }
 
-      /* 1. Soft edge fade cue (hidden when scrolled to start/end) */
-      .edge-fade {
-        display: block;
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 28px;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 180ms ease;
-        z-index: 2;
+      /* 1. True alpha edge fade on track via mask-image (keeps nav buttons sharp) */
+      .carousel-wrap.can-right .grid {
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
       }
-      .edge-fade.left {
-        left: 0;
-        background: linear-gradient(to right, var(--fade-edge), var(--fade-zero));
+      .carousel-wrap.can-left .grid {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
       }
-      .edge-fade.right {
-        right: 0;
-        background: linear-gradient(to left, var(--fade-edge), var(--fade-zero));
-      }
-      .carousel-wrap.can-left .edge-fade.left,
-      .carousel-wrap.can-right .edge-fade.right {
-        opacity: 1;
+      .carousel-wrap.can-left.can-right .grid {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 26px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 26px), transparent 100%);
       }
 
       /* 2. Compact floating chevron affordance */
@@ -180,8 +164,8 @@
         position: absolute;
         top: 50%;
         transform: translateY(-50%) scale(0.9);
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
         border-radius: 999px;
         border: 1px solid var(--btn-border);
         background: var(--btn-bg);
@@ -196,8 +180,8 @@
         z-index: 3;
         -webkit-tap-highlight-color: transparent;
       }
-      .nav-btn.prev { left: 6px; }
-      .nav-btn.next { right: 6px; }
+      .nav-btn.prev { left: 4px; }
+      .nav-btn.next { right: 4px; }
       .carousel-wrap.can-left .nav-btn.prev,
       .carousel-wrap.can-right .nav-btn.next {
         opacity: 1;
@@ -248,8 +232,6 @@
 <body>
   <div class="carousel-wrap" id="carousel">
     <div class="viewport">
-      <div class="edge-fade left" aria-hidden="true"></div>
-      <div class="edge-fade right" aria-hidden="true"></div>
       <button class="nav-btn prev" type="button" aria-label="Geser ke kartu sebelumnya">
         <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
