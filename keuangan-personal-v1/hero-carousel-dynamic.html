@@ -9,16 +9,18 @@
     :root {
       color-scheme: light dark;
       --card-bg: #F8F8F8;
-      --dot-bg: rgba(27, 67, 40, 0.1);
-      --dot-idle: rgba(27, 67, 40, 0.28);
-      --dot-active: #1b4328;
+      --accent: #1b4328;
+      --thumb-border: rgba(20, 20, 20, 0.12);
+      --thumb-label-bg: rgba(20, 20, 20, 0.72);
+      --thumb-label-fg: #ffffff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --card-bg: #383836;
-        --dot-bg: rgba(255, 255, 255, 0.08);
-        --dot-idle: rgba(255, 255, 255, 0.28);
-        --dot-active: #8ec49e;
+        --accent: #8ec49e;
+        --thumb-border: rgba(255, 255, 255, 0.14);
+        --thumb-label-bg: rgba(15, 15, 15, 0.78);
+        --thumb-label-fg: #f4f6f4;
       }
       html, body {
         background: #191919;
@@ -45,17 +47,18 @@
       max-height: 100%;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
+      gap: 10px;
     }
     .stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 100%;
       border-radius: 10px;
       overflow: hidden;
       background: var(--card-bg);
+      flex-shrink: 0;
     }
     .track {
       display: flex;
@@ -90,7 +93,8 @@
       justify-content: center;
       background: var(--card-bg);
     }
-    .slide img {
+    .slide img,
+    .thumb img {
       display: block;
       width: 100%;
       height: 100%;
@@ -99,14 +103,14 @@
       -webkit-user-drag: none;
       pointer-events: none;
     }
-    .slide .img-dark {
+    .img-dark {
       display: none;
     }
     @media (prefers-color-scheme: dark) {
-      .slide .img-light {
+      .img-light {
         display: none;
       }
-      .slide .img-dark {
+      .img-dark {
         display: block;
       }
     }
@@ -153,8 +157,8 @@
       z-index: 3;
       -webkit-tap-highlight-color: transparent;
     }
-    .nav-btn.prev { left: 6px; }
-    .nav-btn.next { right: 6px; }
+    .nav-btn.prev { left: 8px; }
+    .nav-btn.next { right: 8px; }
     .carousel.can-prev .nav-btn.prev,
     .carousel.can-next .nav-btn.next {
       opacity: 1;
@@ -177,34 +181,69 @@
       stroke-linejoin: round;
     }
 
-    /* Bottom-center IG-style pill dots */
-    .dots {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--dot-bg);
+    /* Scale-invariant 4-column thumbnail switcher (fills 4:3 frame on desktop & mobile) */
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
       flex-shrink: 0;
     }
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      border: 0;
+    .thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      border: 1.5px solid var(--thumb-border);
       padding: 0;
-      background: var(--dot-idle);
+      overflow: hidden;
+      background: var(--card-bg);
       cursor: pointer;
-      transition: width 180ms ease, background-color 180ms ease;
+      opacity: 0.58;
+      transition: opacity 160ms ease, border-color 160ms ease, transform 120ms ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .dot[aria-current="true"] {
-      width: 18px;
-      background: var(--dot-active);
+    .thumb:hover {
+      opacity: 0.88;
+    }
+    .thumb:active {
+      transform: scale(0.97);
+    }
+    .thumb[aria-selected="true"] {
+      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .thumb-tag {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--thumb-label-bg);
+      color: var(--thumb-label-fg);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .thumb[aria-selected="true"] .thumb-tag {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .thumb[aria-selected="true"] .thumb-tag {
+        color: #122117;
+      }
     }
 
     @media (max-width: 599px) {
+      .carousel {
+        gap: 6px;
+      }
       .counter {
         top: 8px;
         right: 8px;
@@ -212,17 +251,26 @@
         font-size: 11px;
       }
       .nav-btn {
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
       }
-      .nav-btn.prev { left: 8px; }
-      .nav-btn.next { right: 8px; }
+      .nav-btn.prev { left: 6px; }
+      .nav-btn.next { right: 6px; }
       .nav-btn svg {
-        width: 14px;
-        height: 14px;
+        width: 13px;
+        height: 13px;
       }
-      .dots {
-        margin-top: 8px;
+      .thumbs {
+        gap: 6px;
+      }
+      .thumb {
+        border-radius: 6px;
+      }
+      .thumb-tag {
+        left: 3px;
+        bottom: 3px;
+        padding: 1px 5px;
+        font-size: 8.5px;
       }
     }
   </style>
@@ -256,11 +304,28 @@
         </div>
       </div>
     </div>
-    <div class="dots" id="dots" role="tablist" aria-label="Pilih slide">
-      <button class="dot" type="button" data-index="0" aria-label="Slide 1: PRO" aria-current="true"></button>
-      <button class="dot" type="button" data-index="1" aria-label="Slide 2: ULTIMATE" aria-current="false"></button>
-      <button class="dot" type="button" data-index="2" aria-label="Slide 3: BASIC" aria-current="false"></button>
-      <button class="dot" type="button" data-index="3" aria-label="Slide 4: PLUS" aria-current="false"></button>
+
+    <div class="thumbs" id="thumbs" role="tablist" aria-label="Pilih slide">
+      <button class="thumb" type="button" role="tab" data-index="0" aria-label="Slide 1: PRO" aria-selected="true">
+        <img class="img-light" src="./assets/hero-pro-light.png" alt="">
+        <img class="img-dark" src="./assets/hero-pro-dark.png?v=2" alt="">
+        <span class="thumb-tag">PRO</span>
+      </button>
+      <button class="thumb" type="button" role="tab" data-index="1" aria-label="Slide 2: ULTIMATE" aria-selected="false">
+        <img class="img-light" src="./assets/hero-ultimate-light.png" alt="">
+        <img class="img-dark" src="./assets/hero-ultimate-dark.png" alt="">
+        <span class="thumb-tag">ULTIMATE</span>
+      </button>
+      <button class="thumb" type="button" role="tab" data-index="2" aria-label="Slide 3: BASIC" aria-selected="false">
+        <img class="img-light" src="./assets/hero-basic-light.png" alt="">
+        <img class="img-dark" src="./assets/hero-basic-dark.png" alt="">
+        <span class="thumb-tag">BASIC</span>
+      </button>
+      <button class="thumb" type="button" role="tab" data-index="3" aria-label="Slide 4: PLUS" aria-selected="false">
+        <img class="img-light" src="./assets/hero-plus-light.png" alt="">
+        <img class="img-dark" src="./assets/hero-plus-dark.png" alt="">
+        <span class="thumb-tag">PLUS</span>
+      </button>
     </div>
   </div>
 
@@ -270,7 +335,7 @@
       const track = document.getElementById("track");
       const counter = document.getElementById("counter");
       const slides = Array.from(track.querySelectorAll(".slide"));
-      const dots = Array.from(document.querySelectorAll("#dots .dot"));
+      const thumbs = Array.from(document.querySelectorAll("#thumbs .thumb"));
       const prevBtn = root.querySelector(".nav-btn.prev");
       const nextBtn = root.querySelector(".nav-btn.next");
       let current = 0;
@@ -282,7 +347,7 @@
         counter.textContent = `${idx + 1} / ${slides.length}`;
         root.classList.toggle("can-prev", idx > 0);
         root.classList.toggle("can-next", idx < slides.length - 1);
-        dots.forEach((d, i) => d.setAttribute("aria-current", i === idx ? "true" : "false"));
+        thumbs.forEach((t, i) => t.setAttribute("aria-selected", i === idx ? "true" : "false"));
       }
 
       function goTo(idx) {
@@ -293,8 +358,8 @@
 
       prevBtn.addEventListener("click", () => goTo(current - 1));
       nextBtn.addEventListener("click", () => goTo(current + 1));
-      dots.forEach((dot) => {
-        dot.addEventListener("click", () => goTo(Number(dot.dataset.index || 0)));
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener("click", () => goTo(Number(thumb.dataset.index || 0)));
       });
       root.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
