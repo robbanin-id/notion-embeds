@@ -8,6 +8,28 @@
   <style>
     :root {
       color-scheme: light dark;
+      --bg-canvas: #ffffff;
+      --fade-edge: rgba(255, 255, 255, 0.94);
+      --fade-zero: rgba(255, 255, 255, 0);
+      --btn-bg: rgba(255, 255, 255, 0.92);
+      --btn-border: rgba(20, 56, 32, 0.16);
+      --btn-fg: #1b4328;
+      --btn-shadow: 0 3px 10px rgba(15, 45, 24, 0.14);
+      --dot-idle: rgba(27, 67, 40, 0.22);
+      --dot-active: #1b4328;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #191919;
+        --fade-edge: rgba(25, 25, 25, 0.94);
+        --fade-zero: rgba(25, 25, 25, 0);
+        --btn-bg: rgba(42, 42, 42, 0.92);
+        --btn-border: rgba(255, 255, 255, 0.16);
+        --btn-fg: #e7efe9;
+        --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        --dot-idle: rgba(255, 255, 255, 0.24);
+        --dot-active: #8ec49e;
+      }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -19,7 +41,7 @@
     }
     @media (prefers-color-scheme: dark) {
       html, body {
-        background: #191919;
+        background: var(--bg-canvas);
       }
     }
     body {
@@ -27,6 +49,10 @@
       align-items: flex-start;
       justify-content: center;
       padding: 16px 8px 10px;
+    }
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
     }
     .grid {
       display: grid;
@@ -63,10 +89,28 @@
       max-height: calc(100vh - 28px);
       object-fit: contain;
     }
+    .edge-fade,
+    .nav-btn,
+    .dots {
+      display: none;
+    }
+
     @media (max-width: 599px) {
       body {
         display: block;
         padding: 0;
+      }
+      .carousel-wrap {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+      .viewport {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
       }
       .grid {
         display: flex;
@@ -77,11 +121,12 @@
         gap: 12px;
         width: 100%;
         height: 100%;
-        padding: 10px 14px;
+        padding: 8px 14px 4px;
         overflow-x: auto;
         overflow-y: hidden;
         scroll-snap-type: x mandatory;
         scroll-padding-inline: 14px;
+        scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
@@ -89,7 +134,7 @@
         display: none;
       }
       .card {
-        flex: 0 0 clamp(166px, 50vw, 188px);
+        flex: 0 0 clamp(158px, 47vw, 180px);
         scroll-snap-align: start;
       }
       .card:hover {
@@ -99,25 +144,204 @@
       .card img {
         width: 100%;
         height: auto;
-        max-height: calc(100vh - 20px);
+        max-height: calc(100vh - 34px);
+      }
+
+      /* 1. Soft edge fade cue (hidden when scrolled to start/end) */
+      .edge-fade {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 28px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 180ms ease;
+        z-index: 2;
+      }
+      .edge-fade.left {
+        left: 0;
+        background: linear-gradient(to right, var(--fade-edge), var(--fade-zero));
+      }
+      .edge-fade.right {
+        right: 0;
+        background: linear-gradient(to left, var(--fade-edge), var(--fade-zero));
+      }
+      .carousel-wrap.can-left .edge-fade.left,
+      .carousel-wrap.can-right .edge-fade.right {
+        opacity: 1;
+      }
+
+      /* 2. Compact floating chevron affordance */
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%) scale(0.9);
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        border: 1px solid var(--btn-border);
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        box-shadow: var(--btn-shadow);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+        z-index: 3;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .nav-btn.prev { left: 6px; }
+      .nav-btn.next { right: 6px; }
+      .carousel-wrap.can-left .nav-btn.prev,
+      .carousel-wrap.can-right .nav-btn.next {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(-50%) scale(1);
+      }
+      .nav-btn:active {
+        transform: translateY(-50%) scale(0.93);
+      }
+      .nav-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        stroke-width: 2.25;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* 3. Secondary progress pill indicator */
+      .dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 18px;
+        padding-bottom: 2px;
+        flex-shrink: 0;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        border: 0;
+        padding: 0;
+        background: var(--dot-idle);
+        cursor: pointer;
+        transition: width 200ms ease, background-color 200ms ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dot[aria-current="true"] {
+        width: 18px;
+        background: var(--dot-active);
       }
     }
   </style>
 </head>
 <body>
-  <main class="grid" aria-label="Pilih Tipe Keuangan Personal v1">
-    <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1pro" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PRO">
-      <img src="./assets/card_pro_robbani.png" alt="Keuangan Personal v1 PRO">
-    </a>
-    <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1plus" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PLUS">
-      <img src="./assets/card_plus_robbani.png" alt="Keuangan Personal v1 PLUS">
-    </a>
-    <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1ultimate" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 ULTIMATE">
-      <img src="./assets/card_ultimate_robbani.png" alt="Keuangan Personal v1 ULTIMATE">
-    </a>
-    <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1basic" target="_blank" rel="noopener noreferrer" aria-label="Coba Keuangan Personal v1 BASIC">
-      <img src="./assets/card_basic_robbani.png" alt="Keuangan Personal v1 BASIC">
-    </a>
-  </main>
+  <div class="carousel-wrap" id="carousel">
+    <div class="viewport">
+      <div class="edge-fade left" aria-hidden="true"></div>
+      <div class="edge-fade right" aria-hidden="true"></div>
+      <button class="nav-btn prev" type="button" aria-label="Geser ke kartu sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="nav-btn next" type="button" aria-label="Geser ke kartu berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <main class="grid" id="track" aria-label="Pilih Tipe Keuangan Personal v1">
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1pro" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PRO">
+          <img src="./assets/card_pro_robbani.png" alt="Keuangan Personal v1 PRO">
+        </a>
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1plus" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PLUS">
+          <img src="./assets/card_plus_robbani.png" alt="Keuangan Personal v1 PLUS">
+        </a>
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1ultimate" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 ULTIMATE">
+          <img src="./assets/card_ultimate_robbani.png" alt="Keuangan Personal v1 ULTIMATE">
+        </a>
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1basic" target="_blank" rel="noopener noreferrer" aria-label="Coba Keuangan Personal v1 BASIC">
+          <img src="./assets/card_basic_robbani.png" alt="Keuangan Personal v1 BASIC">
+        </a>
+      </main>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
+      <button class="dot" type="button" data-index="0" aria-label="Kartu 1 dari 4 (PRO)" aria-current="true"></button>
+      <button class="dot" type="button" data-index="1" aria-label="Kartu 2 dari 4 (PLUS)" aria-current="false"></button>
+      <button class="dot" type="button" data-index="2" aria-label="Kartu 3 dari 4 (ULTIMATE)" aria-current="false"></button>
+      <button class="dot" type="button" data-index="3" aria-label="Kartu 4 dari 4 (BASIC)" aria-current="false"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const wrap = document.getElementById("carousel");
+      const track = document.getElementById("track");
+      const cards = Array.from(track.querySelectorAll(".card"));
+      const dots = Array.from(document.querySelectorAll("#dots .dot"));
+      const prevBtn = wrap.querySelector(".nav-btn.prev");
+      const nextBtn = wrap.querySelector(".nav-btn.next");
+
+      function updateState() {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const left = track.scrollLeft;
+        wrap.classList.toggle("can-left", left > 8);
+        wrap.classList.toggle("can-right", left < maxScroll - 8);
+
+        if (maxScroll <= 4) {
+          dots.forEach((d, i) => d.setAttribute("aria-current", i === 0 ? "true" : "false"));
+          return;
+        }
+        let activeIdx = 0;
+        if (left >= maxScroll - 8) {
+          activeIdx = cards.length - 1;
+        } else {
+          let bestDist = Infinity;
+          const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+          cards.forEach((card, i) => {
+            const dist = Math.abs(card.offsetLeft - padLeft - left);
+            if (dist < bestDist) {
+              bestDist = dist;
+              activeIdx = i;
+            }
+          });
+        }
+        dots.forEach((d, i) => d.setAttribute("aria-current", i === activeIdx ? "true" : "false"));
+      }
+
+      function scrollByCard(dir) {
+        const step = (cards[0]?.getBoundingClientRect().width || 170) + 12;
+        track.scrollBy({ left: dir * step, behavior: "smooth" });
+      }
+
+      prevBtn.addEventListener("click", () => scrollByCard(-1));
+      nextBtn.addEventListener("click", () => scrollByCard(1));
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = Number(dot.dataset.index || 0);
+          const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+          const target = Math.max(0, (cards[idx]?.offsetLeft || 0) - padLeft);
+          track.scrollTo({ left: target, behavior: "smooth" });
+        });
+      });
+
+      let raf = 0;
+      track.addEventListener("scroll", () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          updateState();
+        });
+      }, { passive: true });
+      window.addEventListener("resize", updateState);
+      updateState();
+    })();
+  </script>
 </body>
 </html>
