@@ -9,13 +9,16 @@
     :root {
       color-scheme: light dark;
       --card-bg: #F8F8F8;
-      --dot-bg: rgba(20, 20, 20, 0.42);
-      --dot-idle: rgba(255, 255, 255, 0.45);
-      --dot-active: #ffffff;
+      --dot-bg: rgba(27, 67, 40, 0.1);
+      --dot-idle: rgba(27, 67, 40, 0.28);
+      --dot-active: #1b4328;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --card-bg: #383836;
+        --dot-bg: rgba(255, 255, 255, 0.08);
+        --dot-idle: rgba(255, 255, 255, 0.28);
+        --dot-active: #8ec49e;
       }
       html, body {
         background: #191919;
@@ -176,19 +179,14 @@
 
     /* Bottom-center IG-style pill dots */
     .dots {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
+      margin-top: 12px;
       display: flex;
       align-items: center;
       gap: 6px;
       padding: 5px 10px;
       border-radius: 999px;
       background: var(--dot-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 3;
+      flex-shrink: 0;
     }
     .dot {
       width: 6px;
@@ -224,29 +222,7 @@
         height: 14px;
       }
       .dots {
-        position: static;
-        transform: none;
-        margin-top: 10px;
-        background: rgba(27, 67, 40, 0.1);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-      .dot {
-        background: rgba(27, 67, 40, 0.28);
-      }
-      .dot[aria-current="true"] {
-        background: #1b4328;
-      }
-    }
-    @media (max-width: 599px) and (prefers-color-scheme: dark) {
-      .dots {
-        background: rgba(255, 255, 255, 0.08);
-      }
-      .dot {
-        background: rgba(255, 255, 255, 0.28);
-      }
-      .dot[aria-current="true"] {
-        background: #8ec49e;
+        margin-top: 8px;
       }
     }
   </style>
