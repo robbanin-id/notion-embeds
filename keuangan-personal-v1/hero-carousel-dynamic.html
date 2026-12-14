@@ -103,14 +103,17 @@
       -webkit-user-drag: none;
       pointer-events: none;
     }
-    .img-dark {
+    .slide .img-dark,
+    .thumb .img-dark {
       display: none;
     }
     @media (prefers-color-scheme: dark) {
-      .img-light {
+      .slide .img-light,
+      .thumb .img-light {
         display: none;
       }
-      .img-dark {
+      .slide .img-dark,
+      .thumb .img-dark {
         display: block;
       }
     }
