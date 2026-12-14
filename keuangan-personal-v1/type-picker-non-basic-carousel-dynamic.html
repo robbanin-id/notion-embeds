@@ -340,8 +340,10 @@
 
       // Tactile press feedback on narrow/touch viewports without interfering with horizontal scroll
       let pressedCard = null;
+      let activePointerId = null;
       let pressStartX = 0;
       let pressStartY = 0;
+      let pressScrollLeft = 0;
       let pressAt = 0;
       let releaseTimer = 0;
 
@@ -356,10 +358,14 @@
         if (immediate || elapsed >= 120) {
           target.classList.remove("is-pressed");
           pressedCard = null;
+          activePointerId = null;
         } else {
           releaseTimer = setTimeout(() => {
             target.classList.remove("is-pressed");
-            if (pressedCard === target) pressedCard = null;
+            if (pressedCard === target) {
+              pressedCard = null;
+              activePointerId = null;
+            }
             releaseTimer = 0;
           }, 120 - elapsed);
         }
@@ -372,25 +378,32 @@
         if (!card) return;
         clearPressed(true);
         pressedCard = card;
+        activePointerId = e.pointerId;
         pressStartX = e.clientX;
         pressStartY = e.clientY;
+        pressScrollLeft = track.scrollLeft;
         pressAt = performance.now();
         card.classList.add("is-pressed");
       });
       window.addEventListener("pointermove", (e) => {
-        if (!pressedCard) return;
+        if (!pressedCard || (activePointerId !== null && e.pointerId !== activePointerId)) return;
         if (Math.abs(e.clientX - pressStartX) > 6 || Math.abs(e.clientY - pressStartY) > 6) {
           clearPressed(true);
         }
       }, { passive: true });
-      window.addEventListener("pointerup", () => clearPressed(false));
+      window.addEventListener("pointerup", (e) => {
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        clearPressed(false);
+      });
       window.addEventListener("pointercancel", () => clearPressed(true));
       window.addEventListener("blur", () => clearPressed(true));
       window.addEventListener("pagehide", () => clearPressed(true));
 
       let raf = 0;
       track.addEventListener("scroll", () => {
-        clearPressed(true);
+        if (pressedCard && Math.abs(track.scrollLeft - pressScrollLeft) > 3) {
+          clearPressed(true);
+        }
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
