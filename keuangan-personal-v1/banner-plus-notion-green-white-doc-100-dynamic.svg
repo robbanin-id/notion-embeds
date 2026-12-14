@@ -1,91 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2500 750" width="2500" height="750" role="img" aria-label="Keuangan Personal v1 PLUS">
   <style>
     :root {
-      --card-bg: #e8f1ec;
-      --bar-bg: #d7e6dd;
-      --divider: #b3d2c0;
-      --bar-divider: #b3d2c0;
-      --text-main: #2a533c;
-      --text-muted: #50946e;
-      --rp-color: #46a171;
-      --pill-bg: #f2d06b;
-      --pill-text: #1e3c2b;
-      --badge-bg: #2a533c;
-      --badge-text: #ffffff;
-      --check-bg: #46a171;
-      --check-mark: #ffffff;
-      --star-color: #d8a32f;
-      --promo-icon: #2a533c;
-      --doc-back2: #cfe2d6;
-      --doc-back1: #ddece3;
-      --doc-front: #ffffff;
-      --doc-header: #e8f1ec;
-      --doc-chart-bg: #f7fbf9;
-      --doc-grid: #dceae2;
-      --doc-bar1: #d7e6dd;
-      --doc-bar2: #bed9c9;
-      --doc-bar3: #95c5aa;
-      --doc-bar4: #62ab83;
-      --doc-bar5: #3f8a61;
-      --doc-bar6: #2a533c;
-      --doc-trend: #d8a32f;
-      --doc-row-bg: #f7fbf9;
-      --doc-icon-bg1: #e8f1ec;
-      --doc-icon-bg2: #f9f3dc;
-      --doc-track: #e8f1ec;
-      --doc-pill1: #2a533c;
-      --doc-pill2: #46a171;
-      --doc-pill3: #d8a32f;
-      --doc-badge-bg: #f2d06b;
-      --doc-badge-border: #ffffff;
-      --doc-badge-stroke: #1e3c2b;
-      --plus-doc-back2: #c7dac7;
-      --plus-doc-back1: #e4efe6;
-      --plus-doc-front: #faf7f2;
-      --plus-doc-header: #eaf2ea;
-      --plus-doc-pill-muted: #d2dfd3;
-      --plus-doc-dark: #0e4a1e;
-      --plus-doc-dark2: #155225;
-      --plus-doc-chip: #467652;
-      --plus-doc-chip-lt: #c1d4c4;
-      --plus-doc-soft: #eef5ee;
-      --plus-doc-bar-lt: #8eb296;
-      --plus-doc-bar-mid: #5c7361;
-      --plus-doc-bar-sage: #859d89;
-      --money-wing: #ffffff;
-      --money-stroke: #2a533c;
-      --money-body: #497b5f;
-      --money-band: #e8be52;
-      --money-sign: #2a533c;
+      color-scheme: light dark;
     }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-      --card-bg: #263d30;
-      --bar-bg: #1e3126;
-      --divider: #37674c;
-      --bar-divider: #37674c;
-      --text-main: #e8f1ec;
-      --text-muted: #8fbba2;
-      --rp-color: #6cc494;
-      --pill-bg: #e6c36a;
-      --pill-text: #16281d;
-      --badge-bg: #e8f1ec;
-      --badge-text: #263d30;
-      --check-bg: #46a171;
-      --check-mark: #ffffff;
-      --star-color: #e6c36a;
-      --promo-icon: #6cc494;
-      --money-wing: #e8f1ec;
-      --money-stroke: #18291f;
-      --money-body: #568f6f;
-      --money-band: #ecc760;
-      --money-sign: #1e3126;
-      }
-    }
-
     .font-main {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .f-card-bg { fill: #e8f1ec; }
+    .f-divider { fill: #b3d2c0; }
+    .f-text-muted { fill: #50946e; }
+    .f-pill-bg { fill: #f2d06b; }
+    .f-pill-text { fill: #1e3c2b; }
+    .f-rp-color { fill: #46a171; }
+    .f-text-main { fill: #2a533c; }
+    .f-money-wing { fill: #ffffff; }
+    .f-money-body { fill: #497b5f; }
+    .f-money-band { fill: #e8be52; }
+    .f-money-sign { fill: #2a533c; }
+    .f-bar-bg { fill: #d7e6dd; }
+    .f-promo-icon { fill: #2a533c; }
+    .f-bar-divider { fill: #b3d2c0; }
+    .s-money-stroke { stroke: #2a533c; }
+    .s-money-wing { stroke: #ffffff; }
+    .s-promo-icon { stroke: #2a533c; }
+
+    @media (prefers-color-scheme: dark) {
+      .f-card-bg { fill: #263d30; }
+      .f-divider { fill: #37674c; }
+      .f-text-muted { fill: #8fbba2; }
+      .f-pill-bg { fill: #e6c36a; }
+      .f-pill-text { fill: #16281d; }
+      .f-rp-color { fill: #6cc494; }
+      .f-text-main { fill: #e8f1ec; }
+      .f-money-wing { fill: #e8f1ec; }
+      .f-money-body { fill: #568f6f; }
+      .f-money-band { fill: #ecc760; }
+      .f-money-sign { fill: #1e3126; }
+      .f-bar-bg { fill: #1e3126; }
+      .f-promo-icon { fill: #6cc494; }
+      .f-bar-divider { fill: #37674c; }
+      .s-money-stroke { stroke: #18291f; }
+      .s-money-wing { stroke: #e8f1ec; }
+      .s-promo-icon { stroke: #6cc494; }
     }
   </style>
 
@@ -101,106 +57,106 @@
     </filter>
   </defs>
 
-  <rect x="20.00" y="20.00" width="2460.00" height="710.00" rx="62" ry="62" fill="var(--card-bg)"/>
+  <rect x="20.00" y="20.00" width="2460.00" height="710.00" rx="62" ry="62" fill="#e8f1ec" class="f-card-bg"/>
 
   <g clip-path="url(#cardClip)">
     <g transform="translate(79, 44)">
     <g>
       <g transform="translate(278, 340) rotate(-8.5) translate(-278, -340)" filter="url(#sheetShadow)">
-        <rect x="44" y="42" width="468" height="636" rx="34" fill="var(--plus-doc-back2)"/>
+        <rect x="44" y="42" width="468" height="636" rx="34" fill="#c7dac7"/>
       </g>
       <g transform="translate(292, 340) rotate(-4.5) translate(-292, -340)" filter="url(#sheetShadow)">
-        <rect x="74" y="34" width="474" height="644" rx="34" fill="var(--plus-doc-back1)"/>
+        <rect x="74" y="34" width="474" height="644" rx="34" fill="#e4efe6"/>
       </g>
       <g transform="translate(332, 348) rotate(-1.4) translate(-332, -348)" filter="url(#softShadow)">
-        <rect x="108" y="34" width="484" height="652" rx="34" fill="var(--plus-doc-front)"/>
-        <rect x="140" y="66" width="420" height="58" rx="22" fill="var(--plus-doc-header)"/>
-        <circle cx="173" cy="95" r="10" fill="var(--plus-doc-dark)"/>
-        <rect x="196" y="87" width="150" height="16" rx="8" fill="var(--plus-doc-dark)"/>
-        <rect x="456" y="83" width="76" height="24" rx="12" fill="var(--plus-doc-pill-muted)"/>
-        <circle cx="478" cy="95" r="4" fill="var(--plus-doc-dark)"/>
-        <circle cx="494" cy="95" r="4" fill="var(--plus-doc-dark2)"/>
-        <circle cx="510" cy="95" r="4" fill="var(--plus-doc-bar-lt)"/>
-        <rect x="140" y="146" width="420" height="252" rx="24" fill="#ffffff" stroke="var(--plus-doc-header)" stroke-width="2"/>
-        <rect x="158" y="170" width="178" height="142" rx="20" fill="var(--plus-doc-dark)"/>
-        <rect x="178" y="190" width="38" height="26" rx="6" fill="var(--plus-doc-chip)"/>
-        <circle cx="304" cy="202" r="9" fill="var(--plus-doc-chip)"/>
-        <circle cx="315" cy="202" r="9" fill="var(--plus-doc-chip)" opacity="0.75"/>
+        <rect x="108" y="34" width="484" height="652" rx="34" fill="#faf7f2"/>
+        <rect x="140" y="66" width="420" height="58" rx="22" fill="#eaf2ea"/>
+        <circle cx="173" cy="95" r="10" fill="#0e4a1e"/>
+        <rect x="196" y="87" width="150" height="16" rx="8" fill="#0e4a1e"/>
+        <rect x="456" y="83" width="76" height="24" rx="12" fill="#d2dfd3"/>
+        <circle cx="478" cy="95" r="4" fill="#0e4a1e"/>
+        <circle cx="494" cy="95" r="4" fill="#155225"/>
+        <circle cx="510" cy="95" r="4" fill="#8eb296"/>
+        <rect x="140" y="146" width="420" height="252" rx="24" fill="#ffffff" stroke="#eaf2ea" stroke-width="2"/>
+        <rect x="158" y="170" width="178" height="142" rx="20" fill="#0e4a1e"/>
+        <rect x="178" y="190" width="38" height="26" rx="6" fill="#467652"/>
+        <circle cx="304" cy="202" r="9" fill="#467652"/>
+        <circle cx="315" cy="202" r="9" fill="#467652" opacity="0.75"/>
         <rect x="178" y="248" width="110" height="12" rx="6" fill="#ffffff"/>
-        <rect x="178" y="272" width="70" height="10" rx="5" fill="var(--plus-doc-bar-lt)"/>
-        <rect x="364" y="170" width="178" height="142" rx="20" fill="var(--plus-doc-soft)" stroke="var(--plus-doc-pill-muted)" stroke-width="2"/>
-        <rect x="384" y="190" width="38" height="26" rx="6" fill="var(--plus-doc-chip-lt)"/>
-        <circle cx="510" cy="202" r="9" fill="var(--plus-doc-chip-lt)"/>
-        <circle cx="521" cy="202" r="9" fill="var(--plus-doc-chip-lt)" opacity="0.75"/>
-        <rect x="384" y="248" width="116" height="12" rx="6" fill="var(--plus-doc-dark)"/>
-        <rect x="384" y="272" width="76" height="10" rx="5" fill="var(--plus-doc-bar-mid)"/>
+        <rect x="178" y="272" width="70" height="10" rx="5" fill="#8eb296"/>
+        <rect x="364" y="170" width="178" height="142" rx="20" fill="#eef5ee" stroke="#d2dfd3" stroke-width="2"/>
+        <rect x="384" y="190" width="38" height="26" rx="6" fill="#c1d4c4"/>
+        <circle cx="510" cy="202" r="9" fill="#c1d4c4"/>
+        <circle cx="521" cy="202" r="9" fill="#c1d4c4" opacity="0.75"/>
+        <rect x="384" y="248" width="116" height="12" rx="6" fill="#0e4a1e"/>
+        <rect x="384" y="272" width="76" height="10" rx="5" fill="#5c7361"/>
         <circle cx="350" cy="241" r="29" fill="#ffffff"/>
-        <circle cx="350" cy="241" r="24" fill="var(--plus-doc-dark2)"/>
+        <circle cx="350" cy="241" r="24" fill="#155225"/>
         <path d="M 339 235 H 361 M 355 229 L 361 235 L 355 241" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M 361 247 H 339 M 345 241 L 339 247 L 345 253" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="190" y="334" width="114" height="24" rx="12" fill="var(--plus-doc-header)"/>
-        <rect x="212" y="343" width="70" height="6" rx="3" fill="var(--plus-doc-bar-lt)"/>
-        <rect x="396" y="334" width="114" height="24" rx="12" fill="var(--plus-doc-header)"/>
-        <rect x="418" y="343" width="70" height="6" rx="3" fill="var(--plus-doc-bar-lt)"/>
-        <rect x="140" y="418" width="420" height="82" rx="20" fill="#ffffff" stroke="var(--plus-doc-header)" stroke-width="2"/>
-        <circle cx="180" cy="459" r="20" fill="var(--plus-doc-header)"/>
-        <path d="M 180 450 V 468 M 174 462 L 180 468 L 186 462" fill="none" stroke="var(--plus-doc-dark2)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="218" y="443" width="142" height="11" rx="5.5" fill="var(--plus-doc-dark)"/>
-        <rect x="218" y="466" width="322" height="12" rx="6" fill="var(--plus-doc-header)"/>
-        <rect x="218" y="466" width="262" height="12" rx="6" fill="var(--plus-doc-dark2)"/>
-        <rect x="492" y="441" width="48" height="14" rx="7" fill="var(--plus-doc-dark2)"/>
-        <rect x="140" y="514" width="420" height="82" rx="20" fill="#ffffff" stroke="var(--plus-doc-header)" stroke-width="2"/>
-        <circle cx="180" cy="555" r="20" fill="var(--plus-doc-header)"/>
-        <path d="M 180 564 V 546 M 174 552 L 180 546 L 186 552" fill="none" stroke="var(--plus-doc-bar-mid)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="218" y="539" width="122" height="11" rx="5.5" fill="var(--plus-doc-bar-mid)"/>
-        <rect x="218" y="562" width="322" height="12" rx="6" fill="var(--plus-doc-header)"/>
-        <rect x="218" y="562" width="172" height="12" rx="6" fill="var(--plus-doc-bar-sage)"/>
-        <rect x="492" y="537" width="48" height="14" rx="7" fill="var(--plus-doc-pill-muted)"/>
+        <rect x="190" y="334" width="114" height="24" rx="12" fill="#eaf2ea"/>
+        <rect x="212" y="343" width="70" height="6" rx="3" fill="#8eb296"/>
+        <rect x="396" y="334" width="114" height="24" rx="12" fill="#eaf2ea"/>
+        <rect x="418" y="343" width="70" height="6" rx="3" fill="#8eb296"/>
+        <rect x="140" y="418" width="420" height="82" rx="20" fill="#ffffff" stroke="#eaf2ea" stroke-width="2"/>
+        <circle cx="180" cy="459" r="20" fill="#eaf2ea"/>
+        <path d="M 180 450 V 468 M 174 462 L 180 468 L 186 462" fill="none" stroke="#155225" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="218" y="443" width="142" height="11" rx="5.5" fill="#0e4a1e"/>
+        <rect x="218" y="466" width="322" height="12" rx="6" fill="#eaf2ea"/>
+        <rect x="218" y="466" width="262" height="12" rx="6" fill="#155225"/>
+        <rect x="492" y="441" width="48" height="14" rx="7" fill="#155225"/>
+        <rect x="140" y="514" width="420" height="82" rx="20" fill="#ffffff" stroke="#eaf2ea" stroke-width="2"/>
+        <circle cx="180" cy="555" r="20" fill="#eaf2ea"/>
+        <path d="M 180 564 V 546 M 174 552 L 180 546 L 186 552" fill="none" stroke="#5c7361" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="218" y="539" width="122" height="11" rx="5.5" fill="#5c7361"/>
+        <rect x="218" y="562" width="322" height="12" rx="6" fill="#eaf2ea"/>
+        <rect x="218" y="562" width="172" height="12" rx="6" fill="#859d89"/>
+        <rect x="492" y="537" width="48" height="14" rx="7" fill="#d2dfd3"/>
       </g>
       <g filter="url(#softShadow)">
-        <rect x="542" y="46" width="104" height="104" rx="24" fill="var(--plus-doc-dark2)" stroke="#ffffff" stroke-width="6"/>
+        <rect x="542" y="46" width="104" height="104" rx="24" fill="#155225" stroke="#ffffff" stroke-width="6"/>
         <path d="M 573 87 H 615 M 604 76 L 615 87 L 604 98" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M 615 109 H 573 M 584 98 L 573 109 L 584 120" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </g>
     </g>
-    <rect x="20.00" y="720.00" width="2460.00" height="12.00" fill="var(--card-bg)"/>
+    <rect x="20.00" y="720.00" width="2460.00" height="12.00" fill="#e8f1ec" class="f-card-bg"/>
 
   </g>
 
-  <rect x="1795.00" y="110.00" width="5.00" height="350.00" rx="1" fill="var(--divider)"/>
-  <text x="1240.01" y="147.13" text-anchor="end" class="font-main" font-size="48" font-weight="700" fill="var(--text-muted)" text-decoration="line-through">Rp 54.000</text>
-  <rect x="1262.60" y="102.70" width="249.07" height="56.61" rx="28.30" fill="var(--pill-bg)"/>
-  <text x="1387.13" y="131.0" text-anchor="middle" dominant-baseline="central" class="font-main" font-size="29.44" font-weight="700" fill="var(--pill-text)">HEMAT 31%</text>
-  <text x="937.28" y="263.65" text-anchor="end" class="font-main" font-size="71.5" font-weight="700" fill="var(--rp-color)">Rp</text>
-  <text x="953.28" y="360.08" text-anchor="start" class="font-main" font-size="210.02" font-weight="700" letter-spacing="-1" fill="var(--text-main)">37.000</text>
-  <g transform="translate(950.10, 414.50) scale(0.7893)"><circle cx="32" cy="32" r="30" fill="var(--check-bg)"/><path d="M19 33.5 L27.5 42 L45.5 23.5" fill="none" stroke="var(--check-mark)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="1018.3" y="457.5" text-anchor="start" class="font-main" font-size="47.99" font-weight="700" fill="var(--text-main)">Lebih Hemat Rp 17.000</text>
-  <text x="2138.4" y="331.29" text-anchor="middle" class="font-main" font-size="172.95" font-weight="900" letter-spacing="1" fill="var(--text-main)">PLUS</text>
-  <text x="2189.04" y="403.49" text-anchor="middle" class="font-main" font-size="48.05" font-weight="700" letter-spacing="0.5" fill="var(--text-main)">EKONOMIS</text>
+  <rect x="1795.00" y="110.00" width="5.00" height="350.00" rx="1" fill="#b3d2c0" class="f-divider"/>
+  <text x="1240.01" y="147.13" text-anchor="end" class="font-main f-text-muted" font-size="48" font-weight="700" fill="#50946e" text-decoration="line-through">Rp 54.000</text>
+  <rect x="1262.60" y="102.70" width="249.07" height="56.61" rx="28.30" fill="#f2d06b" class="f-pill-bg"/>
+  <text x="1387.13" y="131.0" text-anchor="middle" dominant-baseline="central" class="font-main f-pill-text" font-size="29.44" font-weight="700" fill="#1e3c2b">HEMAT 31%</text>
+  <text x="937.28" y="263.65" text-anchor="end" class="font-main f-rp-color" font-size="71.5" font-weight="700" fill="#46a171">Rp</text>
+  <text x="953.28" y="360.08" text-anchor="start" class="font-main f-text-main" font-size="210.02" font-weight="700" letter-spacing="-1" fill="#2a533c">37.000</text>
+  <g transform="translate(950.10, 414.50) scale(0.7893)"><circle cx="32" cy="32" r="30" fill="#46a171"/><path d="M19 33.5 L27.5 42 L45.5 23.5" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1018.3" y="457.5" text-anchor="start" class="font-main f-text-main" font-size="47.99" font-weight="700" fill="#2a533c">Lebih Hemat Rp 17.000</text>
+  <text x="2138.4" y="331.29" text-anchor="middle" class="font-main f-text-main" font-size="172.95" font-weight="900" letter-spacing="1" fill="#2a533c">PLUS</text>
+  <text x="2189.04" y="403.49" text-anchor="middle" class="font-main f-text-main" font-size="48.05" font-weight="700" letter-spacing="0.5" fill="#2a533c">EKONOMIS</text>
   <g transform="translate(1962.20, 352.10) scale(0.4904)">
       <g transform="translate(4, 10)">
         <path d="M36 42 C18 22, 6 24, 14 38 C5 38, 6 48, 17 53 C9 57, 12 66, 29 63 Z"
-              fill="var(--money-wing)" stroke="var(--money-stroke)" stroke-width="3" stroke-linejoin="round"/>
+              fill="#ffffff" stroke="#2a533c" stroke-width="3" stroke-linejoin="round" class="f-money-wing s-money-stroke"/>
         <g transform="rotate(-22 76 62)">
-          <rect x="26" y="30" width="100" height="60" rx="8" fill="var(--money-body)" stroke="var(--money-stroke)" stroke-width="3.5"/>
-          <rect x="35" y="38" width="82" height="44" rx="4" fill="none" stroke="var(--money-wing)" stroke-width="2" opacity="0.4"/>
-          <rect x="60" y="29" width="32" height="62" rx="2" fill="var(--money-band)" stroke="var(--money-stroke)" stroke-width="2.5"/>
-          <text x="76" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="var(--money-sign)">$</text>
+          <rect x="26" y="30" width="100" height="60" rx="8" fill="#497b5f" stroke="#2a533c" stroke-width="3.5" class="f-money-body s-money-stroke"/>
+          <rect x="35" y="38" width="82" height="44" rx="4" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4" class="s-money-wing"/>
+          <rect x="60" y="29" width="32" height="62" rx="2" fill="#e8be52" stroke="#2a533c" stroke-width="2.5" class="f-money-band s-money-stroke"/>
+          <text x="76" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="#2a533c" class="f-money-sign">$</text>
         </g>
         <path d="M114 64 C132 52, 144 60, 134 72 C142 76, 138 86, 124 86 C130 94, 120 101, 102 91 Z"
-              fill="var(--money-wing)" stroke="var(--money-stroke)" stroke-width="3" stroke-linejoin="round"/>
+              fill="#ffffff" stroke="#2a533c" stroke-width="3" stroke-linejoin="round" class="f-money-wing s-money-stroke"/>
       </g>
   </g>
   <g>
-    <rect x="301.00" y="545.00" width="1898.00" height="139.00" rx="34" fill="var(--bar-bg)"/>
-    <g transform="translate(360.1, 587.72) scale(1.2173)" fill="none" stroke="var(--promo-icon)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4 L40 22 L22.5 39.5 L4.5 21.5 V4 H22 Z"/><circle cx="13.8" cy="13.2" r="2.7" fill="var(--promo-icon)" stroke="none"/></g>
-    <text x="423.1" y="630.89" text-anchor="start" class="font-main" font-size="48.21" font-weight="700" fill="var(--text-main)">Promo Launching</text>
-    <rect x="870.4" y="580.00" width="2.68" height="69.63" rx="1.34" fill="var(--bar-divider)"/>
-    <g transform="translate(938.48, 587.72) scale(1.2173)" fill="none" stroke="var(--promo-icon)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="36" height="33" rx="6"/><line x1="14" y1="2.5" x2="14" y2="11"/><line x1="30" y1="2.5" x2="30" y2="11"/><line x1="4" y1="18" x2="40" y2="18"/></g>
-    <text x="1002.48" y="630.89" text-anchor="start" class="font-main" font-size="48.21" font-weight="700" fill="var(--text-main)">Diskon s.d. 10 Jan 2027</text>
-    <rect x="1589.1" y="580.00" width="2.68" height="69.63" rx="1.34" fill="var(--bar-divider)"/>
-    <g transform="translate(1651.58, 587.72) scale(1.2173)" fill="none" stroke="var(--promo-icon)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M29 38 v-4 a7.5 7.5 0 0 0 -7.5 -7.5 H10.5 A7.5 7.5 0 0 0 3 34 v4"/><circle cx="16" cy="13" r="7"/><path d="M41 38 v-4 a7 7 0 0 0 -5.2 -6.8"/><path d="M29 6.3 a7 7 0 0 1 0 13.4"/></g>
-    <text x="1719.64" y="630.89" text-anchor="start" class="font-main" font-size="48.21" font-weight="700" fill="var(--text-main)">100 orang pertama</text>
+    <rect x="301.00" y="545.00" width="1898.00" height="139.00" rx="34" fill="#d7e6dd" class="f-bar-bg"/>
+    <g transform="translate(360.1, 587.72) scale(1.2173)" fill="none" stroke="#2a533c" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" class="s-promo-icon"><path d="M22 4 L40 22 L22.5 39.5 L4.5 21.5 V4 H22 Z"/><circle cx="13.8" cy="13.2" r="2.7" fill="#2a533c" stroke="none" class="f-promo-icon"/></g>
+    <text x="423.1" y="630.89" text-anchor="start" class="font-main f-text-main" font-size="48.21" font-weight="700" fill="#2a533c">Promo Launching</text>
+    <rect x="870.4" y="580.00" width="2.68" height="69.63" rx="1.34" fill="#b3d2c0" class="f-bar-divider"/>
+    <g transform="translate(938.48, 587.72) scale(1.2173)" fill="none" stroke="#2a533c" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" class="s-promo-icon"><rect x="4" y="7" width="36" height="33" rx="6"/><line x1="14" y1="2.5" x2="14" y2="11"/><line x1="30" y1="2.5" x2="30" y2="11"/><line x1="4" y1="18" x2="40" y2="18"/></g>
+    <text x="1002.48" y="630.89" text-anchor="start" class="font-main f-text-main" font-size="48.21" font-weight="700" fill="#2a533c">Diskon s.d. 10 Jan 2027</text>
+    <rect x="1589.1" y="580.00" width="2.68" height="69.63" rx="1.34" fill="#b3d2c0" class="f-bar-divider"/>
+    <g transform="translate(1651.58, 587.72) scale(1.2173)" fill="none" stroke="#2a533c" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" class="s-promo-icon"><path d="M29 38 v-4 a7.5 7.5 0 0 0 -7.5 -7.5 H10.5 A7.5 7.5 0 0 0 3 34 v4"/><circle cx="16" cy="13" r="7"/><path d="M41 38 v-4 a7 7 0 0 0 -5.2 -6.8"/><path d="M29 6.3 a7 7 0 0 1 0 13.4"/></g>
+    <text x="1719.64" y="630.89" text-anchor="start" class="font-main f-text-main" font-size="48.21" font-weight="700" fill="#2a533c">100 orang pertama</text>
   </g>
 </svg>
