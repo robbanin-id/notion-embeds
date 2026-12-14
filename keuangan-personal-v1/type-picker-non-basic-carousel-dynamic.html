@@ -113,14 +113,14 @@
         flex-wrap: nowrap;
         justify-content: flex-start;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
         width: 100%;
         height: 100%;
-        padding: 8px 14px 4px;
+        padding: 8px 32px 4px 12px;
         overflow-x: auto;
         overflow-y: hidden;
-        scroll-snap-type: x proximity;
-        scroll-padding-inline: 14px;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 12px;
         scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
@@ -129,17 +129,12 @@
         display: none;
       }
       .card {
-        flex: 0 0 clamp(158px, 47vw, 180px);
-        scroll-snap-align: none;
-      }
-      .card:nth-child(1) {
+        flex: 0 0 min(calc((100% - 54px) / 2), 182px);
         scroll-snap-align: start;
-      }
-      .card:nth-child(2) {
-        scroll-snap-align: center;
+        scroll-snap-stop: always;
       }
       .card:nth-child(4) {
-        scroll-snap-align: end;
+        scroll-snap-align: none;
       }
       .card:hover {
         transform: none;
@@ -151,18 +146,18 @@
         max-height: calc(100vh - 34px);
       }
 
-      /* 1. True alpha edge fade on track via mask-image (keeps nav buttons sharp) */
+      /* 1. True alpha edge fade on track (only softly fades the 22px peek edge) */
       .carousel-wrap.can-right .grid {
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
-        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
       }
       .carousel-wrap.can-left .grid {
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12px, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 12px, #000 100%);
       }
       .carousel-wrap.can-left.can-right .grid {
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 26px), transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 22px, #000 calc(100% - 26px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12px, #000 calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 12px, #000 calc(100% - 22px), transparent 100%);
       }
 
       /* 2. Compact floating chevron affordance */
@@ -173,8 +168,8 @@
         position: absolute;
         top: 50%;
         transform: translateY(-50%) scale(0.9);
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
         border-radius: 999px;
         border: 1px solid var(--btn-border);
         background: var(--btn-bg);
@@ -189,8 +184,8 @@
         z-index: 3;
         -webkit-tap-highlight-color: transparent;
       }
-      .nav-btn.prev { left: 4px; }
-      .nav-btn.next { right: 4px; }
+      .nav-btn.prev { left: 3px; }
+      .nav-btn.next { right: 3px; }
       .carousel-wrap.can-left .nav-btn.prev,
       .carousel-wrap.can-right .nav-btn.next {
         opacity: 1;
@@ -263,9 +258,9 @@
       </main>
     </div>
     <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
-      <button class="dot" type="button" data-index="0" aria-label="Bagian 1 dari 3 (Awal)" aria-current="true"></button>
-      <button class="dot" type="button" data-index="1" aria-label="Bagian 2 dari 3 (Tengah)" aria-current="false"></button>
-      <button class="dot" type="button" data-index="2" aria-label="Bagian 3 dari 3 (Akhir)" aria-current="false"></button>
+      <button class="dot" type="button" data-index="0" aria-label="Bagian 1: PRO dan PLUS" aria-current="true"></button>
+      <button class="dot" type="button" data-index="1" aria-label="Bagian 2: PLUS dan ULTIMATE" aria-current="false"></button>
+      <button class="dot" type="button" data-index="2" aria-label="Bagian 3: ULTIMATE dan BASIC" aria-current="false"></button>
     </div>
   </div>
 
@@ -273,13 +268,15 @@
     (function () {
       const wrap = document.getElementById("carousel");
       const track = document.getElementById("track");
+      const cards = Array.from(track.querySelectorAll(".card"));
       const dots = Array.from(document.querySelectorAll("#dots .dot"));
       const prevBtn = wrap.querySelector(".nav-btn.prev");
       const nextBtn = wrap.querySelector(".nav-btn.next");
 
       function getStops() {
         const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        return [0, maxScroll * 0.5, maxScroll];
+        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        return [0, 1, 2].map((i) => Math.min(maxScroll, Math.max(0, (cards[i]?.offsetLeft || 0) - padLeft)));
       }
 
       function getActiveStopIndex(stops, left) {
