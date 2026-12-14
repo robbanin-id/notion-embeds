@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Keuangan Personal v1 — Carousel Hero (PRO, ULTIMATE, BASIC, PLUS)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --card-bg: #F8F8F8;
+      --dot-bg: rgba(20, 20, 20, 0.42);
+      --dot-idle: rgba(255, 255, 255, 0.45);
+      --dot-active: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card-bg: #383836;
+      }
+      html, body {
+        background: #191919;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+    .track {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x pan-y;
+    }
+    .track.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+    }
+    .track::-webkit-scrollbar {
+      display: none;
+    }
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+    }
+    .slide picture {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    /* IG-style counter badge (top-right) */
+    .counter {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* IG-style floating left/right arrows */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) scale(0.92);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 20, 20, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease, background-color 160ms ease;
+      z-index: 3;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-btn.prev { left: 12px; }
+    .nav-btn.next { right: 12px; }
+    .carousel.can-prev .nav-btn.prev,
+    .carousel.can-next .nav-btn.next {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+    .nav-btn:hover {
+      background: rgba(20, 20, 20, 0.78);
+    }
+    .nav-btn:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom-center IG-style pill dots */
+    .dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--dot-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 3;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: var(--dot-idle);
+      cursor: pointer;
+      transition: width 180ms ease, background-color 180ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dot[aria-current="true"] {
+      width: 18px;
+      background: var(--dot-active);
+    }
+
+    @media (max-width: 599px) {
+      .counter {
+        top: 8px;
+        right: 8px;
+        padding: 3px 8px;
+        font-size: 11px;
+      }
+      .nav-btn {
+        width: 28px;
+        height: 28px;
+      }
+      .nav-btn.prev { left: 8px; }
+      .nav-btn.next { right: 8px; }
+      .nav-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+      .dots {
+        position: static;
+        transform: none;
+        margin-top: 10px;
+        background: rgba(27, 67, 40, 0.1);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .dot {
+        background: rgba(27, 67, 40, 0.28);
+      }
+      .dot[aria-current="true"] {
+        background: #1b4328;
+      }
+    }
+    @media (max-width: 599px) and (prefers-color-scheme: dark) {
+      .dots {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .dot {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .dot[aria-current="true"] {
+        background: #8ec49e;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="carousel can-next" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Galeri Hero Keuangan Personal v1">
+    <div class="stage">
+      <div class="counter" id="counter" aria-live="polite">1 / 4</div>
+      <button class="nav-btn prev" type="button" aria-label="Slide sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="nav-btn next" type="button" aria-label="Slide berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="track" id="track">
+        <div class="slide" data-label="PRO">
+          <picture>
+            <source srcset="./assets/hero-pro-dark.png?v=2" media="(prefers-color-scheme: dark)">
+            <img src="./assets/hero-pro-light.png" alt="Keuangan Personal v1 | PRO — RobbaTech">
+          </picture>
+        </div>
+        <div class="slide" data-label="ULTIMATE">
+          <picture>
+            <source srcset="./assets/hero-ultimate-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="./assets/hero-ultimate-light.png" alt="Keuangan Personal v1 | ULTIMATE — RobbaTech">
+          </picture>
+        </div>
+        <div class="slide" data-label="BASIC">
+          <picture>
+            <source srcset="./assets/hero-basic-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="./assets/hero-basic-light.png" alt="Keuangan Personal v1 | BASIC — RobbaTech">
+          </picture>
+        </div>
+        <div class="slide" data-label="PLUS">
+          <picture>
+            <source srcset="./assets/hero-plus-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="./assets/hero-plus-light.png" alt="Keuangan Personal v1 | PLUS — RobbaTech">
+          </picture>
+        </div>
+      </div>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Pilih slide">
+      <button class="dot" type="button" data-index="0" aria-label="Slide 1: PRO" aria-current="true"></button>
+      <button class="dot" type="button" data-index="1" aria-label="Slide 2: ULTIMATE" aria-current="false"></button>
+      <button class="dot" type="button" data-index="2" aria-label="Slide 3: BASIC" aria-current="false"></button>
+      <button class="dot" type="button" data-index="3" aria-label="Slide 4: PLUS" aria-current="false"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById("carousel");
+      const track = document.getElementById("track");
+      const counter = document.getElementById("counter");
+      const slides = Array.from(track.querySelectorAll(".slide"));
+      const dots = Array.from(document.querySelectorAll("#dots .dot"));
+      const prevBtn = root.querySelector(".nav-btn.prev");
+      const nextBtn = root.querySelector(".nav-btn.next");
+      let current = 0;
+
+      function sync() {
+        const w = track.clientWidth || 1;
+        const idx = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / w)));
+        current = idx;
+        counter.textContent = `${idx + 1} / ${slides.length}`;
+        root.classList.toggle("can-prev", idx > 0);
+        root.classList.toggle("can-next", idx < slides.length - 1);
+        dots.forEach((d, i) => d.setAttribute("aria-current", i === idx ? "true" : "false"));
+      }
+
+      function goTo(idx) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        const w = track.clientWidth || 1;
+        track.scrollTo({ left: clamped * w, behavior: "smooth" });
+      }
+
+      prevBtn.addEventListener("click", () => goTo(current - 1));
+      nextBtn.addEventListener("click", () => goTo(current + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => goTo(Number(dot.dataset.index || 0)));
+      });
+      root.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+      });
+
+      // Mouse drag-to-swipe (like IG web / desktop carousels)
+      let dragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      track.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        dragging = true;
+        startX = e.clientX;
+        startScroll = track.scrollLeft;
+        track.classList.add("dragging");
+        track.setPointerCapture(e.pointerId);
+      });
+      track.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        track.scrollLeft = startScroll - (e.clientX - startX);
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        dragging = false;
+        track.classList.remove("dragging");
+        const w = track.clientWidth || 1;
+        let target = Math.round(track.scrollLeft / w);
+        if (Math.abs(dx) > 40) {
+          target = dx < 0 ? current + 1 : current - 1;
+        }
+        goTo(target);
+      }
+      track.addEventListener("pointerup", endDrag);
+      track.addEventListener("pointercancel", endDrag);
+
+      let raf = 0;
+      track.addEventListener("scroll", () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          sync();
+        });
+      }, { passive: true });
+      window.addEventListener("resize", () => {
+        const w = track.clientWidth || 1;
+        track.scrollTo({ left: current * w, behavior: "auto" });
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
