@@ -87,13 +87,6 @@
       justify-content: center;
       background: var(--card-bg);
     }
-    .slide picture {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
     .slide img {
       display: block;
       width: 100%;
@@ -102,6 +95,17 @@
       user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
+    }
+    .slide .img-dark {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .slide .img-light {
+        display: none;
+      }
+      .slide .img-dark {
+        display: block;
+      }
     }
 
     /* IG-style counter badge (top-right) */
@@ -128,8 +132,8 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%) scale(0.92);
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(20, 20, 20, 0.56);
@@ -146,8 +150,8 @@
       z-index: 3;
       -webkit-tap-highlight-color: transparent;
     }
-    .nav-btn.prev { left: 12px; }
-    .nav-btn.next { right: 12px; }
+    .nav-btn.prev { left: 6px; }
+    .nav-btn.next { right: 6px; }
     .carousel.can-prev .nav-btn.prev,
     .carousel.can-next .nav-btn.next {
       opacity: 1;
@@ -161,8 +165,8 @@
       transform: translateY(-50%) scale(0.92);
     }
     .nav-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       stroke-width: 2.3;
       fill: none;
@@ -259,28 +263,20 @@
       </button>
       <div class="track" id="track">
         <div class="slide" data-label="PRO">
-          <picture>
-            <source srcset="./assets/hero-pro-dark.png?v=2" media="(prefers-color-scheme: dark)">
-            <img src="./assets/hero-pro-light.png" alt="Keuangan Personal v1 | PRO — RobbaTech">
-          </picture>
+          <img class="img-light" src="./assets/hero-pro-light.png" alt="Keuangan Personal v1 | PRO — RobbaTech">
+          <img class="img-dark" src="./assets/hero-pro-dark.png?v=2" alt="Keuangan Personal v1 | PRO — RobbaTech">
         </div>
         <div class="slide" data-label="ULTIMATE">
-          <picture>
-            <source srcset="./assets/hero-ultimate-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="./assets/hero-ultimate-light.png" alt="Keuangan Personal v1 | ULTIMATE — RobbaTech">
-          </picture>
+          <img class="img-light" src="./assets/hero-ultimate-light.png" alt="Keuangan Personal v1 | ULTIMATE — RobbaTech">
+          <img class="img-dark" src="./assets/hero-ultimate-dark.png" alt="Keuangan Personal v1 | ULTIMATE — RobbaTech">
         </div>
         <div class="slide" data-label="BASIC">
-          <picture>
-            <source srcset="./assets/hero-basic-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="./assets/hero-basic-light.png" alt="Keuangan Personal v1 | BASIC — RobbaTech">
-          </picture>
+          <img class="img-light" src="./assets/hero-basic-light.png" alt="Keuangan Personal v1 | BASIC — RobbaTech">
+          <img class="img-dark" src="./assets/hero-basic-dark.png" alt="Keuangan Personal v1 | BASIC — RobbaTech">
         </div>
         <div class="slide" data-label="PLUS">
-          <picture>
-            <source srcset="./assets/hero-plus-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="./assets/hero-plus-light.png" alt="Keuangan Personal v1 | PLUS — RobbaTech">
-          </picture>
+          <img class="img-light" src="./assets/hero-plus-light.png" alt="Keuangan Personal v1 | PLUS — RobbaTech">
+          <img class="img-dark" src="./assets/hero-plus-dark.png" alt="Keuangan Personal v1 | PLUS — RobbaTech">
         </div>
       </div>
     </div>
