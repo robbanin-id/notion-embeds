@@ -135,10 +135,16 @@
       }
       .card {
         flex: 0 0 clamp(158px, 47vw, 180px);
+        transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease;
       }
       .card:hover {
         transform: none;
         filter: none;
+      }
+      .card:active,
+      .card.is-pressed {
+        transform: scale(0.96);
+        filter: drop-shadow(0 4px 10px rgba(15, 61, 28, 0.18)) brightness(0.98);
       }
       .card img {
         width: 100%;
@@ -232,6 +238,12 @@
         border-radius: 999px;
         background: var(--bar-thumb);
         will-change: transform, width;
+      }
+    }
+    @media (max-width: 599px) and (prefers-color-scheme: dark) {
+      .card:active,
+      .card.is-pressed {
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5)) brightness(1.06);
       }
     }
   </style>
@@ -337,8 +349,59 @@
         }
       }, true);
 
+      // Tactile press feedback on narrow/touch viewports without interfering with horizontal scroll
+      let pressedCard = null;
+      let pressStartX = 0;
+      let pressStartY = 0;
+      let pressAt = 0;
+      let releaseTimer = 0;
+
+      function clearPressed(immediate) {
+        if (releaseTimer) {
+          clearTimeout(releaseTimer);
+          releaseTimer = 0;
+        }
+        if (!pressedCard) return;
+        const target = pressedCard;
+        const elapsed = performance.now() - pressAt;
+        if (immediate || elapsed >= 120) {
+          target.classList.remove("is-pressed");
+          pressedCard = null;
+        } else {
+          releaseTimer = setTimeout(() => {
+            target.classList.remove("is-pressed");
+            if (pressedCard === target) pressedCard = null;
+            releaseTimer = 0;
+          }, 120 - elapsed);
+        }
+      }
+
+      track.addEventListener("touchstart", () => {}, { passive: true });
+      track.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth >= 600) return;
+        const card = e.target.closest(".card");
+        if (!card) return;
+        clearPressed(true);
+        pressedCard = card;
+        pressStartX = e.clientX;
+        pressStartY = e.clientY;
+        pressAt = performance.now();
+        card.classList.add("is-pressed");
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!pressedCard) return;
+        if (Math.abs(e.clientX - pressStartX) > 6 || Math.abs(e.clientY - pressStartY) > 6) {
+          clearPressed(true);
+        }
+      }, { passive: true });
+      window.addEventListener("pointerup", () => clearPressed(false));
+      window.addEventListener("pointercancel", () => clearPressed(true));
+      window.addEventListener("blur", () => clearPressed(true));
+      window.addEventListener("pagehide", () => clearPressed(true));
+
       let raf = 0;
       track.addEventListener("scroll", () => {
+        clearPressed(true);
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
