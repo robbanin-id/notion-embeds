@@ -146,12 +146,12 @@
         gap: 8px;
         width: max-content;
         height: 100%;
-        padding: 8px 10px 4px 8px;
+        padding: 8px 6px 4px 6px;
         will-change: transform;
       }
       .card {
-        flex: 0 0 min(calc((100vw - 26px) / 2), 182px);
-        width: min(calc((100vw - 26px) / 2), 182px);
+        flex: 0 0 clamp(158px, 47vw, 180px);
+        width: clamp(158px, 47vw, 180px);
         transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease;
       }
       .card:hover {
@@ -169,18 +169,18 @@
         max-height: calc(100vh - 34px);
       }
 
-      /* 1. True alpha edge fade pinned on viewport clip (fades only outer 8-10px margin) */
+      /* 1. True alpha edge fade pinned on viewport clip (fades only outer 6px margin) */
       .carousel-wrap.can-right .track-clip {
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 10px), transparent 100%);
-        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 10px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 6px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 6px), transparent 100%);
       }
       .carousel-wrap.can-left .track-clip {
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6px, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 6px, #000 100%);
       }
       .carousel-wrap.can-left.can-right .track-clip {
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 calc(100% - 10px), transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 calc(100% - 10px), transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6px, #000 calc(100% - 6px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 6px, #000 calc(100% - 6px), transparent 100%);
       }
 
       /* 2. Compact floating chevron affordance */
@@ -338,7 +338,8 @@
       function getStops() {
         const maxX = getMaxX();
         const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-        return [0, 1, 2].map((i) => Math.min(maxX, Math.max(0, (cards[i]?.offsetLeft || 0) - padLeft)));
+        const stop1 = Math.min(maxX, Math.max(0, (cards[1]?.offsetLeft || 0) - padLeft));
+        return [0, stop1, maxX];
       }
 
       function getClosestStopIndex(stops, x) {
