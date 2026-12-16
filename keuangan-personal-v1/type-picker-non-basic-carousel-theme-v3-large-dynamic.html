@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pilih Tipe Keuangan Personal v1 (Carousel Large Dynamic Light/Dark v3)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-canvas: #ffffff;
+      --btn-bg: rgba(255, 255, 255, 0.94);
+      --btn-border: rgba(20, 56, 32, 0.16);
+      --btn-fg: #1b4328;
+      --btn-shadow: 0 3px 10px rgba(15, 45, 24, 0.14);
+      --dot-idle: rgba(27, 67, 40, 0.22);
+      --dot-active: #1b4328;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #191919;
+        --btn-bg: rgba(37, 42, 39, 0.94);
+        --btn-border: rgba(149, 197, 170, 0.28);
+        --btn-fg: #e8f1ec;
+        --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        --dot-idle: rgba(255, 255, 255, 0.18);
+        --dot-active: #8fbba2;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background: var(--bg-canvas);
+      }
+    }
+    body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 8px 10px;
+    }
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 185px));
+      justify-content: center;
+      align-items: start;
+      gap: 28px;
+      width: 100%;
+    }
+    .card {
+      display: flex;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: transform 160ms ease, filter 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 8px 16px rgba(15, 61, 28, 0.14));
+    }
+    @media (prefers-color-scheme: dark) {
+      .card:hover {
+        filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+      }
+    }
+    .card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(100vh - 28px);
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .card .img-dark {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .card .img-light {
+        display: none;
+      }
+      .card .img-dark {
+        display: block;
+      }
+    }
+    .nav-btn,
+    .dots {
+      display: none;
+    }
+
+    @media (max-width: 599px) {
+      body {
+        display: block;
+        padding: 0;
+      }
+      .carousel-wrap {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+      .viewport {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+      }
+      .grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        height: 100%;
+        padding: 8px 10px 4px 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 8px;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+        scrollbar-width: none;
+      }
+      .grid::-webkit-scrollbar {
+        display: none;
+      }
+      .card {
+        flex: 0 0 min(calc((100vw - 26px) / 2), 182px);
+        scroll-snap-align: start;
+        scroll-snap-stop: normal;
+        transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease;
+      }
+      .card:nth-child(4) {
+        scroll-snap-align: none;
+      }
+      .card:hover {
+        transform: none;
+        filter: none;
+      }
+      .card:active,
+      .card.is-pressed {
+        transform: scale(0.96);
+        filter: drop-shadow(0 4px 10px rgba(15, 61, 28, 0.18)) brightness(0.98);
+      }
+      .card img {
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 34px);
+      }
+
+      /* 1. True alpha edge fade on track (fades only the outer 8-10px margin without clipping active cards) */
+      .carousel-wrap.can-right .grid {
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 10px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 10px), transparent 100%);
+      }
+      .carousel-wrap.can-left .grid {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 100%);
+      }
+      .carousel-wrap.can-left.can-right .grid {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 calc(100% - 10px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 calc(100% - 10px), transparent 100%);
+      }
+
+      /* 2. Compact floating chevron affordance */
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%) scale(0.9);
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        border: 1px solid var(--btn-border);
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        box-shadow: var(--btn-shadow);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+        z-index: 3;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .nav-btn.prev { left: 3px; }
+      .nav-btn.next { right: 3px; }
+      .carousel-wrap.can-left .nav-btn.prev,
+      .carousel-wrap.can-right .nav-btn.next {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(-50%) scale(1);
+      }
+      .nav-btn:active {
+        transform: translateY(-50%) scale(0.93);
+      }
+      .nav-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        stroke-width: 2.25;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* 3. Secondary progress pill indicator */
+      .dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 18px;
+        padding-bottom: 2px;
+        flex-shrink: 0;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        border: 0;
+        padding: 0;
+        background: var(--dot-idle);
+        cursor: pointer;
+        transition: width 200ms ease, background-color 200ms ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dot[aria-current="true"] {
+        width: 18px;
+        background: var(--dot-active);
+      }
+    }
+    @media (max-width: 599px) and (prefers-color-scheme: dark) {
+      .card:active,
+      .card.is-pressed {
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) brightness(1.06);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="carousel-wrap" id="carousel">
+    <div class="viewport">
+      <button class="nav-btn prev" type="button" aria-label="Geser ke kartu sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="nav-btn next" type="button" aria-label="Geser ke kartu berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <main class="grid" id="track" aria-label="Pilih Tipe Keuangan Personal v1">
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1pro" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PRO">
+          <img class="img-light" src="./assets/card_pro_robbani.png" alt="Keuangan Personal v1 PRO">
+          <img class="img-dark" src="./assets/card_pro_robbani_dark_v3.png" alt="Keuangan Personal v1 PRO">
+        </a>
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1plus" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PLUS">
+          <img class="img-light" src="./assets/card_plus_robbani.png" alt="Keuangan Personal v1 PLUS">
+          <img class="img-dark" src="./assets/card_plus_robbani_dark_v3.png" alt="Keuangan Personal v1 PLUS">
+        </a>
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1ultimate" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 ULTIMATE">
+          <img class="img-light" src="./assets/card_ultimate_robbani.png" alt="Keuangan Personal v1 ULTIMATE">
+          <img class="img-dark" src="./assets/card_ultimate_robbani_dark_v3.png" alt="Keuangan Personal v1 ULTIMATE">
+        </a>
+        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1basic" target="_blank" rel="noopener noreferrer" aria-label="Coba Keuangan Personal v1 BASIC">
+          <img class="img-light" src="./assets/card_basic_robbani.png" alt="Keuangan Personal v1 BASIC">
+          <img class="img-dark" src="./assets/card_basic_robbani_dark_v3.png" alt="Keuangan Personal v1 BASIC">
+        </a>
+      </main>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
+      <button class="dot" type="button" data-index="0" aria-label="Bagian 1: PRO dan PLUS" aria-current="true"></button>
+      <button class="dot" type="button" data-index="1" aria-label="Bagian 2: PLUS dan ULTIMATE" aria-current="false"></button>
+      <button class="dot" type="button" data-index="2" aria-label="Bagian 3: ULTIMATE dan BASIC" aria-current="false"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const wrap = document.getElementById("carousel");
+      const track = document.getElementById("track");
+      const cards = Array.from(track.querySelectorAll(".card"));
+      const dots = Array.from(document.querySelectorAll("#dots .dot"));
+      const prevBtn = wrap.querySelector(".nav-btn.prev");
+      const nextBtn = wrap.querySelector(".nav-btn.next");
+
+      function getStops() {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        return [0, 1, 2].map((i) => Math.min(maxScroll, Math.max(0, (cards[i]?.offsetLeft || 0) - padLeft)));
+      }
+
+      function getActiveStopIndex(stops, left) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        stops.forEach((pos, i) => {
+          const d = Math.abs(pos - left);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        });
+        return bestIdx;
+      }
+
+      function updateState() {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const left = track.scrollLeft;
+        wrap.classList.toggle("can-left", left > 8);
+        wrap.classList.toggle("can-right", left < maxScroll - 8);
+
+        if (maxScroll <= 4) {
+          dots.forEach((d, i) => d.setAttribute("aria-current", i === 0 ? "true" : "false"));
+          return;
+        }
+        const activeIdx = getActiveStopIndex(getStops(), left);
+        dots.forEach((d, i) => d.setAttribute("aria-current", i === activeIdx ? "true" : "false"));
+      }
+
+      function goToStop(idx) {
+        const stops = getStops();
+        const clamped = Math.max(0, Math.min(stops.length - 1, idx));
+        track.scrollTo({ left: stops[clamped], behavior: "smooth" });
+      }
+
+      prevBtn.addEventListener("click", () => {
+        const stops = getStops();
+        const cur = getActiveStopIndex(stops, track.scrollLeft);
+        goToStop(cur - 1);
+      });
+      nextBtn.addEventListener("click", () => {
+        const stops = getStops();
+        const cur = getActiveStopIndex(stops, track.scrollLeft);
+        goToStop(cur + 1);
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => goToStop(Number(dot.dataset.index || 0)));
+      });
+
+      // Tactile press feedback on narrow/touch viewports without interfering with horizontal scroll
+      let pressedCard = null;
+      let activePointerId = null;
+      let pressStartX = 0;
+      let pressStartY = 0;
+      let pressScrollLeft = 0;
+      let pressAt = 0;
+      let releaseTimer = 0;
+
+      function clearPressed(immediate) {
+        if (releaseTimer) {
+          clearTimeout(releaseTimer);
+          releaseTimer = 0;
+        }
+        if (!pressedCard) return;
+        const target = pressedCard;
+        const elapsed = performance.now() - pressAt;
+        if (immediate || elapsed >= 120) {
+          target.classList.remove("is-pressed");
+          pressedCard = null;
+          activePointerId = null;
+        } else {
+          releaseTimer = setTimeout(() => {
+            target.classList.remove("is-pressed");
+            if (pressedCard === target) {
+              pressedCard = null;
+              activePointerId = null;
+            }
+            releaseTimer = 0;
+          }, 120 - elapsed);
+        }
+      }
+
+      track.addEventListener("touchstart", () => {}, { passive: true });
+      track.addEventListener("pointerdown", (e) => {
+        if (window.innerWidth >= 600) return;
+        const card = e.target.closest(".card");
+        if (!card) return;
+        clearPressed(true);
+        pressedCard = card;
+        activePointerId = e.pointerId;
+        pressStartX = e.clientX;
+        pressStartY = e.clientY;
+        pressScrollLeft = track.scrollLeft;
+        pressAt = performance.now();
+        card.classList.add("is-pressed");
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!pressedCard || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        if (Math.abs(e.clientX - pressStartX) > 6 || Math.abs(e.clientY - pressStartY) > 6) {
+          clearPressed(true);
+        }
+      }, { passive: true });
+      window.addEventListener("pointerup", (e) => {
+        if (activePointerId !== null && e.pointerId !== activePointerId) return;
+        clearPressed(false);
+      });
+      window.addEventListener("pointercancel", () => clearPressed(true));
+      window.addEventListener("blur", () => clearPressed(true));
+      window.addEventListener("pagehide", () => clearPressed(true));
+
+      let raf = 0;
+      track.addEventListener("scroll", () => {
+        if (pressedCard && Math.abs(track.scrollLeft - pressScrollLeft) > 3) {
+          clearPressed(true);
+        }
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          updateState();
+        });
+      }, { passive: true });
+      window.addEventListener("resize", updateState);
+      updateState();
+    })();
+  </script>
+</body>
+</html>
