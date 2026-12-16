@@ -4,33 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Pilih Tipe Keuangan Personal v1 (Carousel Large Calm Swipe + Peek Hint v3)</title>
+  <title>Pilih Tipe Keuangan Personal v1 (Carousel Large Calm Swipe Light/Dark v3)</title>
   <style>
     :root {
       color-scheme: light dark;
       --bg-canvas: #ffffff;
-      --btn-bg: rgba(255, 255, 255, 0.96);
-      --btn-border: rgba(20, 56, 32, 0.20);
+      --btn-bg: rgba(255, 255, 255, 0.94);
+      --btn-border: rgba(20, 56, 32, 0.16);
       --btn-fg: #1b4328;
-      --btn-shadow: 0 3px 10px rgba(15, 45, 24, 0.16);
+      --btn-shadow: 0 3px 10px rgba(15, 45, 24, 0.14);
       --dot-idle: rgba(27, 67, 40, 0.22);
       --dot-active: #1b4328;
-      --hint-fg: rgba(27, 67, 40, 0.80);
-      --hint-bg: rgba(27, 67, 40, 0.07);
-      --hint-border: rgba(27, 67, 40, 0.15);
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg-canvas: #191919;
-        --btn-bg: rgba(37, 42, 39, 0.95);
-        --btn-border: rgba(149, 197, 170, 0.32);
+        --btn-bg: rgba(37, 42, 39, 0.94);
+        --btn-border: rgba(149, 197, 170, 0.28);
         --btn-fg: #e8f1ec;
-        --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+        --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         --dot-idle: rgba(255, 255, 255, 0.18);
         --dot-active: #8fbba2;
-        --hint-fg: rgba(182, 214, 196, 0.92);
-        --hint-bg: rgba(143, 187, 162, 0.11);
-        --hint-border: rgba(143, 187, 162, 0.24);
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -108,7 +102,7 @@
       }
     }
     .nav-btn,
-    .footer-bar {
+    .dots {
       display: none;
     }
 
@@ -152,7 +146,7 @@
         gap: 8px;
         width: max-content;
         height: 100%;
-        padding: 6px 6px 4px 6px;
+        padding: 8px 6px 4px 6px;
         will-change: transform;
       }
       .card {
@@ -189,7 +183,7 @@
         mask-image: linear-gradient(to right, transparent 0%, #000 6px, #000 calc(100% - 6px), transparent 100%);
       }
 
-      /* 2. Floating chevron tap button */
+      /* 2. Compact floating chevron affordance */
       .nav-btn {
         display: flex;
         align-items: center;
@@ -197,8 +191,8 @@
         position: absolute;
         top: 50%;
         transform: translateY(-50%) scale(0.9);
-        width: 28px;
-        height: 28px;
+        width: 26px;
+        height: 26px;
         border-radius: 999px;
         border: 1px solid var(--btn-border);
         background: var(--btn-bg);
@@ -228,27 +222,21 @@
         width: 15px;
         height: 15px;
         stroke: currentColor;
-        stroke-width: 2.3;
+        stroke-width: 2.25;
         fill: none;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
 
-      /* 3. Progress pills + compact interactive swipe hint */
-      .footer-bar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        height: 22px;
-        padding-bottom: 2px;
-        flex-shrink: 0;
-      }
+      /* 3. Secondary progress pill indicator */
       .dots {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
+        height: 18px;
+        padding-bottom: 2px;
+        flex-shrink: 0;
       }
       .dot {
         width: 6px;
@@ -264,47 +252,6 @@
       .dot[aria-current="true"] {
         width: 18px;
         background: var(--dot-active);
-      }
-      .swipe-hint {
-        display: inline-flex;
-        align-items: center;
-        gap: 3px;
-        height: 18px;
-        padding: 0 7px;
-        border-radius: 999px;
-        border: 1px solid var(--hint-border);
-        background: var(--hint-bg);
-        color: var(--hint-fg);
-        font-family: inherit;
-        font-size: 10.5px;
-        font-weight: 600;
-        line-height: 1;
-        letter-spacing: 0.01em;
-        cursor: pointer;
-        transition: opacity 180ms ease, transform 160ms ease, background-color 180ms ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .swipe-hint:active {
-        transform: scale(0.95);
-      }
-      .swipe-hint svg {
-        width: 11px;
-        height: 11px;
-        stroke: currentColor;
-        stroke-width: 2.4;
-        fill: none;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        flex-shrink: 0;
-      }
-      .swipe-hint .icon-left {
-        display: none;
-      }
-      .swipe-hint.is-back .icon-left {
-        display: block;
-      }
-      .swipe-hint.is-back .icon-right {
-        display: none;
       }
     }
     @media (max-width: 599px) and (prefers-color-scheme: dark) {
@@ -345,17 +292,10 @@
         </main>
       </div>
     </div>
-    <div class="footer-bar">
-      <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
-        <button class="dot" type="button" data-index="0" aria-label="Bagian 1: PRO dan PLUS" aria-current="true"></button>
-        <button class="dot" type="button" data-index="1" aria-label="Bagian 2: PLUS dan ULTIMATE" aria-current="false"></button>
-        <button class="dot" type="button" data-index="2" aria-label="Bagian 3: ULTIMATE dan BASIC" aria-current="false"></button>
-      </div>
-      <button class="swipe-hint" id="swipeHint" type="button" aria-label="Geser ke kartu lainnya">
-        <svg class="icon-left" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        <span class="hint-label">Geser</span>
-        <svg class="icon-right" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
+    <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
+      <button class="dot" type="button" data-index="0" aria-label="Bagian 1: PRO dan PLUS" aria-current="true"></button>
+      <button class="dot" type="button" data-index="1" aria-label="Bagian 2: PLUS dan ULTIMATE" aria-current="false"></button>
+      <button class="dot" type="button" data-index="2" aria-label="Bagian 3: ULTIMATE dan BASIC" aria-current="false"></button>
     </div>
   </div>
 
@@ -368,8 +308,6 @@
       const dots = Array.from(document.querySelectorAll("#dots .dot"));
       const prevBtn = wrap.querySelector(".nav-btn.prev");
       const nextBtn = wrap.querySelector(".nav-btn.next");
-      const swipeHint = document.getElementById("swipeHint");
-      const hintLabel = swipeHint.querySelector(".hint-label");
 
       // Tuned slower, calmer swipe physics (~2.5x gentler than native momentum/snap)
       const DRAG_SPEED = 0.68;          // Damped drag tracking (68% of finger travel)
@@ -382,22 +320,11 @@
       const FLICK2_VEL_THRESHOLD = 1.85;// px/ms strong flick to glide 2 steps
       const FLICK2_DIST_THRESHOLD = 75; // px minimum card travel (~110px finger swipe) for 2-step glide
 
-      // One-time gentle peek nudge when entering viewport on mobile
-      const NUDGE_PX = 42;
-      const NUDGE_DELAY_MS = 450;
-      const NUDGE_OUT_MS = 520;
-      const NUDGE_HOLD_MS = 260;
-      const NUDGE_BACK_MS = 580;
-
       let currentX = 0;
       let targetStopIdx = 0;
       let animRaf = 0;
       let lastDragEndAt = 0;
       let lastTouchAt = 0;
-      let userInteracted = false;
-      let hasNudged = false;
-      let isNudging = false;
-      let nudgeTimers = [];
 
       function isMobile() {
         return window.innerWidth < 600;
@@ -428,20 +355,6 @@
         return bestIdx;
       }
 
-      function cancelNudge() {
-        nudgeTimers.forEach((t) => clearTimeout(t));
-        nudgeTimers = [];
-        if (isNudging) {
-          isNudging = false;
-          stopAnim();
-        }
-      }
-
-      function markUserInteracted() {
-        userInteracted = true;
-        cancelNudge();
-      }
-
       function applyTransform(x) {
         currentX = x;
         if (isMobile()) {
@@ -458,24 +371,15 @@
           return;
         }
         const maxX = getMaxX();
-        const canLeft = !isNudging && currentX > 8;
-        const canRight = currentX < maxX - 8;
-        wrap.classList.toggle("can-left", canLeft);
-        wrap.classList.toggle("can-right", canRight);
+        wrap.classList.toggle("can-left", currentX > 8);
+        wrap.classList.toggle("can-right", currentX < maxX - 8);
 
         if (maxX <= 4) {
           dots.forEach((d, i) => d.setAttribute("aria-current", i === 0 ? "true" : "false"));
-          swipeHint.classList.remove("is-back");
-          hintLabel.textContent = "Geser";
           return;
         }
-        const activeIdx = isNudging ? 0 : getClosestStopIndex(getStops(), currentX);
+        const activeIdx = getClosestStopIndex(getStops(), currentX);
         dots.forEach((d, i) => d.setAttribute("aria-current", i === activeIdx ? "true" : "false"));
-
-        const atEnd = !isNudging && !canRight && activeIdx >= dots.length - 1;
-        swipeHint.classList.toggle("is-back", atEnd);
-        hintLabel.textContent = atEnd ? "Kembali" : "Geser";
-        swipeHint.setAttribute("aria-label", atEnd ? "Geser kembali ke kartu sebelumnya" : "Geser ke kartu berikutnya");
       }
 
       function stopAnim() {
@@ -489,30 +393,23 @@
         return 1 - Math.pow(1 - t, 3);
       }
 
-      function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      function animateTo(destX, duration, easingFn, onDone) {
+      function animateTo(destX, duration) {
         stopAnim();
         const startX = currentX;
         const delta = destX - startX;
-        const ease = easingFn || easeOutCubic;
         if (Math.abs(delta) < 0.5 || duration <= 0) {
           applyTransform(destX);
-          if (onDone) onDone();
           return;
         }
         const startTime = performance.now();
         function frame(now) {
           const t = Math.min(1, (now - startTime) / duration);
-          applyTransform(startX + delta * ease(t));
+          applyTransform(startX + delta * easeOutCubic(t));
           if (t < 1) {
             animRaf = requestAnimationFrame(frame);
           } else {
             animRaf = 0;
             applyTransform(destX);
-            if (onDone) onDone();
           }
         }
         animRaf = requestAnimationFrame(frame);
@@ -524,60 +421,22 @@
         const distSteps = Math.abs(clamped - getClosestStopIndex(stops, currentX));
         const dur = customDuration ?? (distSteps >= 2 ? DURATION_STEP_2 : distSteps === 1 ? DURATION_STEP_1 : DURATION_REVERT);
         targetStopIdx = clamped;
-        animateTo(stops[clamped], dur, easeOutCubic);
-      }
-
-      function triggerOneTimePeekNudge() {
-        if (hasNudged || userInteracted || !isMobile()) return;
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const maxX = getMaxX();
-        if (maxX <= 20) return;
-
-        hasNudged = true;
-        const peekTarget = Math.min(NUDGE_PX, maxX * 0.25);
-
-        const t1 = setTimeout(() => {
-          if (userInteracted || !isMobile()) return;
-          isNudging = true;
-          animateTo(peekTarget, NUDGE_OUT_MS, easeInOutCubic, () => {
-            if (userInteracted || !isNudging) return;
-            const t2 = setTimeout(() => {
-              if (userInteracted || !isNudging) return;
-              animateTo(0, NUDGE_BACK_MS, easeOutCubic, () => {
-                isNudging = false;
-                updateState();
-              });
-            }, NUDGE_HOLD_MS);
-            nudgeTimers.push(t2);
-          });
-        }, NUDGE_DELAY_MS);
-        nudgeTimers.push(t1);
+        animateTo(stops[clamped], dur);
       }
 
       prevBtn.addEventListener("click", () => {
         if (!isMobile()) return;
-        markUserInteracted();
         const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
         goToStop(baseIdx - 1);
       });
       nextBtn.addEventListener("click", () => {
         if (!isMobile()) return;
-        markUserInteracted();
         const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
         goToStop(baseIdx + 1);
-      });
-      swipeHint.addEventListener("click", () => {
-        if (!isMobile()) return;
-        markUserInteracted();
-        const stops = getStops();
-        const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(stops, currentX);
-        const dir = swipeHint.classList.contains("is-back") ? -1 : 1;
-        goToStop(baseIdx + dir);
       });
       dots.forEach((dot) => {
         dot.addEventListener("click", () => {
           if (!isMobile()) return;
-          markUserInteracted();
           goToStop(Number(dot.dataset.index || 0));
         });
       });
@@ -647,7 +506,6 @@
 
       function beginDrag(mode, clientX, clientY, targetEl) {
         if (!isMobile()) return;
-        markUserInteracted();
         stopAnim();
         dragging = true;
         dragMode = mode;
@@ -736,7 +594,7 @@
         }
 
         targetStopIdx = destIdx;
-        animateTo(stops[destIdx], dur, easeOutCubic);
+        animateTo(stops[destIdx], dur);
       }
 
       // Touch listeners (iOS/Android/Notion WebView)
@@ -782,7 +640,6 @@
         if (!isMobile()) return;
         if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
         e.preventDefault();
-        markUserInteracted();
         const now = performance.now();
         if (now - lastWheelAt < 520) return;
         lastWheelAt = now;
@@ -806,7 +663,6 @@
       window.addEventListener("pagehide", () => clearPressed(true));
 
       window.addEventListener("resize", () => {
-        cancelNudge();
         stopAnim();
         if (!isMobile()) {
           targetStopIdx = 0;
@@ -826,39 +682,10 @@
         maxX: +getMaxX().toFixed(1),
         dragSpeed: DRAG_SPEED,
         durationStep1: DURATION_STEP_1,
-        durationStep2: DURATION_STEP_2,
-        hasNudged,
-        isNudging,
-        hintText: hintLabel.textContent,
-        hintIsBack: swipeHint.classList.contains("is-back")
+        durationStep2: DURATION_STEP_2
       });
 
       applyTransform(0);
-
-      // Observe visibility only after card images finish loading so the 1x peek nudge is never missed
-      function attachNudgeObserver() {
-        if (hasNudged || userInteracted) return;
-        if (typeof IntersectionObserver !== "undefined") {
-          const observer = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-                observer.disconnect();
-                triggerOneTimePeekNudge();
-                break;
-              }
-            }
-          }, { threshold: [0.5] });
-          observer.observe(wrap);
-        } else {
-          triggerOneTimePeekNudge();
-        }
-      }
-
-      if (document.readyState === "complete") {
-        attachNudgeObserver();
-      } else {
-        window.addEventListener("load", attachNudgeObserver, { once: true });
-      }
     })();
   </script>
 </body>
