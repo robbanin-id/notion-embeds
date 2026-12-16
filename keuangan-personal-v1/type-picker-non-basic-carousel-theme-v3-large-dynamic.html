@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Pilih Tipe Keuangan Personal v1 (Carousel Large Dynamic Light/Dark v3)</title>
+  <title>Pilih Tipe Keuangan Personal v1 (Carousel Large Calm Swipe Light/Dark v3)</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -48,6 +48,9 @@
     }
     .carousel-wrap {
       position: relative;
+      width: 100%;
+    }
+    .track-clip {
       width: 100%;
     }
     .grid {
@@ -120,36 +123,36 @@
         min-height: 0;
         width: 100%;
       }
+      .track-clip {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        touch-action: pan-y;
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .track-clip.is-dragging {
+        cursor: grabbing;
+      }
       .grid {
+        position: relative;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         justify-content: flex-start;
         align-items: center;
         gap: 8px;
-        width: 100%;
+        width: max-content;
         height: 100%;
         padding: 8px 10px 4px 8px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        scroll-padding-left: 8px;
-        scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch;
-        touch-action: pan-x pan-y;
-        scrollbar-width: none;
-      }
-      .grid::-webkit-scrollbar {
-        display: none;
+        will-change: transform;
       }
       .card {
         flex: 0 0 min(calc((100vw - 26px) / 2), 182px);
-        scroll-snap-align: start;
-        scroll-snap-stop: normal;
+        width: min(calc((100vw - 26px) / 2), 182px);
         transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease;
-      }
-      .card:nth-child(4) {
-        scroll-snap-align: none;
       }
       .card:hover {
         transform: none;
@@ -166,16 +169,16 @@
         max-height: calc(100vh - 34px);
       }
 
-      /* 1. True alpha edge fade on track (fades only the outer 8-10px margin without clipping active cards) */
-      .carousel-wrap.can-right .grid {
+      /* 1. True alpha edge fade pinned on viewport clip (fades only outer 8-10px margin) */
+      .carousel-wrap.can-right .track-clip {
         -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 10px), transparent 100%);
         mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 10px), transparent 100%);
       }
-      .carousel-wrap.can-left .grid {
+      .carousel-wrap.can-left .track-clip {
         -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 100%);
         mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 100%);
       }
-      .carousel-wrap.can-left.can-right .grid {
+      .carousel-wrap.can-left.can-right .track-clip {
         -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 calc(100% - 10px), transparent 100%);
         mask-image: linear-gradient(to right, transparent 0%, #000 8px, #000 calc(100% - 10px), transparent 100%);
       }
@@ -243,7 +246,7 @@
         padding: 0;
         background: var(--dot-idle);
         cursor: pointer;
-        transition: width 200ms ease, background-color 200ms ease;
+        transition: width 240ms ease, background-color 240ms ease;
         -webkit-tap-highlight-color: transparent;
       }
       .dot[aria-current="true"] {
@@ -268,24 +271,26 @@
       <button class="nav-btn next" type="button" aria-label="Geser ke kartu berikutnya">
         <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
-      <main class="grid" id="track" aria-label="Pilih Tipe Keuangan Personal v1">
-        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1pro" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PRO">
-          <img class="img-light" src="./assets/card_pro_robbani.png" alt="Keuangan Personal v1 PRO">
-          <img class="img-dark" src="./assets/card_pro_robbani_dark_v3.png" alt="Keuangan Personal v1 PRO">
-        </a>
-        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1plus" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PLUS">
-          <img class="img-light" src="./assets/card_plus_robbani.png" alt="Keuangan Personal v1 PLUS">
-          <img class="img-dark" src="./assets/card_plus_robbani_dark_v3.png" alt="Keuangan Personal v1 PLUS">
-        </a>
-        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1ultimate" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 ULTIMATE">
-          <img class="img-light" src="./assets/card_ultimate_robbani.png" alt="Keuangan Personal v1 ULTIMATE">
-          <img class="img-dark" src="./assets/card_ultimate_robbani_dark_v3.png" alt="Keuangan Personal v1 ULTIMATE">
-        </a>
-        <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1basic" target="_blank" rel="noopener noreferrer" aria-label="Coba Keuangan Personal v1 BASIC">
-          <img class="img-light" src="./assets/card_basic_robbani.png" alt="Keuangan Personal v1 BASIC">
-          <img class="img-dark" src="./assets/card_basic_robbani_dark_v3.png" alt="Keuangan Personal v1 BASIC">
-        </a>
-      </main>
+      <div class="track-clip" id="trackClip">
+        <main class="grid" id="track" aria-label="Pilih Tipe Keuangan Personal v1">
+          <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1pro" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PRO">
+            <img class="img-light" src="./assets/card_pro_robbani.png" alt="Keuangan Personal v1 PRO">
+            <img class="img-dark" src="./assets/card_pro_robbani_dark_v3.png" alt="Keuangan Personal v1 PRO">
+          </a>
+          <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1plus" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PLUS">
+            <img class="img-light" src="./assets/card_plus_robbani.png" alt="Keuangan Personal v1 PLUS">
+            <img class="img-dark" src="./assets/card_plus_robbani_dark_v3.png" alt="Keuangan Personal v1 PLUS">
+          </a>
+          <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1ultimate" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 ULTIMATE">
+            <img class="img-light" src="./assets/card_ultimate_robbani.png" alt="Keuangan Personal v1 ULTIMATE">
+            <img class="img-dark" src="./assets/card_ultimate_robbani_dark_v3.png" alt="Keuangan Personal v1 ULTIMATE">
+          </a>
+          <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1basic" target="_blank" rel="noopener noreferrer" aria-label="Coba Keuangan Personal v1 BASIC">
+            <img class="img-light" src="./assets/card_basic_robbani.png" alt="Keuangan Personal v1 BASIC">
+            <img class="img-dark" src="./assets/card_basic_robbani_dark_v3.png" alt="Keuangan Personal v1 BASIC">
+          </a>
+        </main>
+      </div>
     </div>
     <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
       <button class="dot" type="button" data-index="0" aria-label="Bagian 1: PRO dan PLUS" aria-current="true"></button>
@@ -297,23 +302,50 @@
   <script>
     (function () {
       const wrap = document.getElementById("carousel");
+      const trackClip = document.getElementById("trackClip");
       const track = document.getElementById("track");
       const cards = Array.from(track.querySelectorAll(".card"));
       const dots = Array.from(document.querySelectorAll("#dots .dot"));
       const prevBtn = wrap.querySelector(".nav-btn.prev");
       const nextBtn = wrap.querySelector(".nav-btn.next");
 
-      function getStops() {
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-        return [0, 1, 2].map((i) => Math.min(maxScroll, Math.max(0, (cards[i]?.offsetLeft || 0) - padLeft)));
+      // Tuned slower, calmer swipe physics (~2.5x gentler than native momentum/snap)
+      const DRAG_SPEED = 0.68;          // Damped drag tracking (68% of finger travel)
+      const OVERSCROLL_DAMP = 0.22;     // Soft rubber-band resistance at ends
+      const DURATION_REVERT = 400;      // ms to settle back on cancelled swipe
+      const DURATION_STEP_1 = 620;      // ms per 1-step slide (calm ease-out)
+      const DURATION_STEP_2 = 820;      // ms for 2-step strong-flick slide to end
+      const STEP_DIST_THRESHOLD = 34;   // px card travel to commit 1 step
+      const STEP_VEL_THRESHOLD = 0.30;  // px/ms gentle flick to commit 1 step
+      const FLICK2_VEL_THRESHOLD = 1.85;// px/ms strong flick to glide 2 steps
+      const FLICK2_DIST_THRESHOLD = 75; // px minimum card travel (~110px finger swipe) for 2-step glide
+
+      let currentX = 0;
+      let targetStopIdx = 0;
+      let animRaf = 0;
+      let lastDragEndAt = 0;
+      let lastTouchAt = 0;
+
+      function isMobile() {
+        return window.innerWidth < 600;
       }
 
-      function getActiveStopIndex(stops, left) {
+      function getMaxX() {
+        if (!isMobile()) return 0;
+        return Math.max(0, track.scrollWidth - trackClip.clientWidth);
+      }
+
+      function getStops() {
+        const maxX = getMaxX();
+        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        return [0, 1, 2].map((i) => Math.min(maxX, Math.max(0, (cards[i]?.offsetLeft || 0) - padLeft)));
+      }
+
+      function getClosestStopIndex(stops, x) {
         let bestIdx = 0;
         let bestDist = Infinity;
         stops.forEach((pos, i) => {
-          const d = Math.abs(pos - left);
+          const d = Math.abs(pos - x);
           if (d < bestDist) {
             bestDist = d;
             bestIdx = i;
@@ -322,48 +354,104 @@
         return bestIdx;
       }
 
-      function updateState() {
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        const left = track.scrollLeft;
-        wrap.classList.toggle("can-left", left > 8);
-        wrap.classList.toggle("can-right", left < maxScroll - 8);
+      function applyTransform(x) {
+        currentX = x;
+        if (isMobile()) {
+          track.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0)`;
+        } else {
+          track.style.transform = "";
+        }
+        updateState();
+      }
 
-        if (maxScroll <= 4) {
+      function updateState() {
+        if (!isMobile()) {
+          wrap.classList.remove("can-left", "can-right");
+          return;
+        }
+        const maxX = getMaxX();
+        wrap.classList.toggle("can-left", currentX > 8);
+        wrap.classList.toggle("can-right", currentX < maxX - 8);
+
+        if (maxX <= 4) {
           dots.forEach((d, i) => d.setAttribute("aria-current", i === 0 ? "true" : "false"));
           return;
         }
-        const activeIdx = getActiveStopIndex(getStops(), left);
+        const activeIdx = getClosestStopIndex(getStops(), currentX);
         dots.forEach((d, i) => d.setAttribute("aria-current", i === activeIdx ? "true" : "false"));
       }
 
-      function goToStop(idx) {
+      function stopAnim() {
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function animateTo(destX, duration) {
+        stopAnim();
+        const startX = currentX;
+        const delta = destX - startX;
+        if (Math.abs(delta) < 0.5 || duration <= 0) {
+          applyTransform(destX);
+          return;
+        }
+        const startTime = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          applyTransform(startX + delta * easeOutCubic(t));
+          if (t < 1) {
+            animRaf = requestAnimationFrame(frame);
+          } else {
+            animRaf = 0;
+            applyTransform(destX);
+          }
+        }
+        animRaf = requestAnimationFrame(frame);
+      }
+
+      function goToStop(idx, customDuration) {
         const stops = getStops();
         const clamped = Math.max(0, Math.min(stops.length - 1, idx));
-        track.scrollTo({ left: stops[clamped], behavior: "smooth" });
+        const distSteps = Math.abs(clamped - getClosestStopIndex(stops, currentX));
+        const dur = customDuration ?? (distSteps >= 2 ? DURATION_STEP_2 : distSteps === 1 ? DURATION_STEP_1 : DURATION_REVERT);
+        targetStopIdx = clamped;
+        animateTo(stops[clamped], dur);
       }
 
       prevBtn.addEventListener("click", () => {
-        const stops = getStops();
-        const cur = getActiveStopIndex(stops, track.scrollLeft);
-        goToStop(cur - 1);
+        if (!isMobile()) return;
+        const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
+        goToStop(baseIdx - 1);
       });
       nextBtn.addEventListener("click", () => {
-        const stops = getStops();
-        const cur = getActiveStopIndex(stops, track.scrollLeft);
-        goToStop(cur + 1);
+        if (!isMobile()) return;
+        const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
+        goToStop(baseIdx + 1);
       });
       dots.forEach((dot) => {
-        dot.addEventListener("click", () => goToStop(Number(dot.dataset.index || 0)));
+        dot.addEventListener("click", () => {
+          if (!isMobile()) return;
+          goToStop(Number(dot.dataset.index || 0));
+        });
       });
 
-      // Tactile press feedback on narrow/touch viewports without interfering with horizontal scroll
+      // Tactile press feedback on narrow/touch viewports without interfering with horizontal drag
       let pressedCard = null;
-      let activePointerId = null;
-      let pressStartX = 0;
-      let pressStartY = 0;
-      let pressScrollLeft = 0;
       let pressAt = 0;
       let releaseTimer = 0;
+
+      function setPressed(card) {
+        clearPressed(true);
+        if (!card) return;
+        pressedCard = card;
+        pressAt = performance.now();
+        card.classList.add("is-pressed");
+      }
 
       function clearPressed(immediate) {
         if (releaseTimer) {
@@ -376,60 +464,227 @@
         if (immediate || elapsed >= 120) {
           target.classList.remove("is-pressed");
           pressedCard = null;
-          activePointerId = null;
         } else {
           releaseTimer = setTimeout(() => {
             target.classList.remove("is-pressed");
-            if (pressedCard === target) {
-              pressedCard = null;
-              activePointerId = null;
-            }
+            if (pressedCard === target) pressedCard = null;
             releaseTimer = 0;
           }, 120 - elapsed);
         }
       }
 
-      track.addEventListener("touchstart", () => {}, { passive: true });
-      track.addEventListener("pointerdown", (e) => {
-        if (window.innerWidth >= 600) return;
-        const card = e.target.closest(".card");
-        if (!card) return;
-        clearPressed(true);
-        pressedCard = card;
-        activePointerId = e.pointerId;
-        pressStartX = e.clientX;
-        pressStartY = e.clientY;
-        pressScrollLeft = track.scrollLeft;
-        pressAt = performance.now();
-        card.classList.add("is-pressed");
-      });
-      window.addEventListener("pointermove", (e) => {
-        if (!pressedCard || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-        if (Math.abs(e.clientX - pressStartX) > 6 || Math.abs(e.clientY - pressStartY) > 6) {
+      // Unified damped drag engine (Touch for iOS/Android + Mouse for narrow desktop)
+      let dragging = false;
+      let dragMode = null; // "touch" | "mouse"
+      let lockedAxis = null; // "x" | "y" | null
+      let startClientX = 0;
+      let startClientY = 0;
+      let startOffsetX = 0;
+      let startStopIdx = 0;
+      let didDrag = false;
+      let samples = [];
+
+      function recordSample(x) {
+        const now = performance.now();
+        samples.push({ x, t: now });
+        const cutoff = now - 90;
+        while (samples.length > 2 && samples[0].t < cutoff) {
+          samples.shift();
+        }
+      }
+
+      function computeVelocity() {
+        if (samples.length < 2) return 0;
+        const now = performance.now();
+        const first = samples[0];
+        const last = samples[samples.length - 1];
+        if (now - last.t > 120) return 0; // Finger paused before lifting
+        const dt = Math.max(16, last.t - first.t);
+        return (last.x - first.x) / dt; // positive = moving toward next cards (higher X)
+      }
+
+      function beginDrag(mode, clientX, clientY, targetEl) {
+        if (!isMobile()) return;
+        stopAnim();
+        dragging = true;
+        dragMode = mode;
+        lockedAxis = null;
+        didDrag = false;
+        startClientX = clientX;
+        startClientY = clientY;
+        startOffsetX = currentX;
+        startStopIdx = getClosestStopIndex(getStops(), currentX);
+        samples = [{ x: currentX, t: performance.now() }];
+        const card = targetEl && targetEl.closest ? targetEl.closest(".card") : null;
+        setPressed(card);
+      }
+
+      function moveDrag(clientX, clientY, evt) {
+        if (!dragging) return;
+        const dx = clientX - startClientX;
+        const dy = clientY - startClientY;
+
+        if (lockedAxis === null) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          if (dragMode === "touch" && Math.abs(dy) > Math.abs(dx) * 1.15) {
+            lockedAxis = "y";
+            dragging = false;
+            clearPressed(true);
+            return;
+          }
+          lockedAxis = "x";
+          didDrag = true;
+          trackClip.classList.add("is-dragging");
           clearPressed(true);
         }
+
+        if (lockedAxis === "x") {
+          if (evt && evt.cancelable) evt.preventDefault();
+          const maxX = getMaxX();
+          let nextX = startOffsetX - dx * DRAG_SPEED;
+          if (nextX < 0) {
+            nextX = nextX * OVERSCROLL_DAMP;
+          } else if (nextX > maxX) {
+            nextX = maxX + (nextX - maxX) * OVERSCROLL_DAMP;
+          }
+          applyTransform(nextX);
+          recordSample(nextX);
+        }
+      }
+
+      function finishDrag() {
+        if (!dragging) {
+          clearPressed(false);
+          return;
+        }
+        dragging = false;
+        dragMode = null;
+        trackClip.classList.remove("is-dragging");
+
+        if (lockedAxis !== "x") {
+          clearPressed(false);
+          return;
+        }
+
+        lastDragEndAt = performance.now();
+        clearPressed(true);
+
+        const stops = getStops();
+        const movedX = currentX - startOffsetX;
+        const vel = computeVelocity();
+        const absVel = Math.abs(vel);
+        const absMoved = Math.abs(movedX);
+
+        let destIdx = startStopIdx;
+        let dur = DURATION_REVERT;
+        const stepWidth = (stops[1] - stops[0]) || 170;
+
+        if (absMoved >= stepWidth * 1.15) {
+          destIdx = getClosestStopIndex(stops, currentX);
+          dur = DURATION_STEP_1;
+        } else if (absVel >= FLICK2_VEL_THRESHOLD && absMoved >= FLICK2_DIST_THRESHOLD) {
+          const dir = vel > 0 ? 1 : -1;
+          destIdx = Math.max(0, Math.min(stops.length - 1, startStopIdx + dir * 2));
+          dur = Math.abs(destIdx - startStopIdx) >= 2 ? DURATION_STEP_2 : DURATION_STEP_1;
+        } else if (absMoved >= STEP_DIST_THRESHOLD || absVel >= STEP_VEL_THRESHOLD) {
+          const dir = (absVel >= STEP_VEL_THRESHOLD ? vel : movedX) > 0 ? 1 : -1;
+          destIdx = Math.max(0, Math.min(stops.length - 1, startStopIdx + dir));
+          dur = destIdx === startStopIdx ? DURATION_REVERT : DURATION_STEP_1;
+        }
+
+        targetStopIdx = destIdx;
+        animateTo(stops[destIdx], dur);
+      }
+
+      // Touch listeners (iOS/Android/Notion WebView)
+      trackClip.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        lastTouchAt = performance.now();
+        const t = e.touches[0];
+        beginDrag("touch", t.clientX, t.clientY, e.target);
       }, { passive: true });
-      window.addEventListener("pointerup", (e) => {
-        if (activePointerId !== null && e.pointerId !== activePointerId) return;
-        clearPressed(false);
+
+      trackClip.addEventListener("touchmove", (e) => {
+        if (!dragging || dragMode !== "touch" || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY, e);
+      }, { passive: false });
+
+      trackClip.addEventListener("touchend", () => {
+        if (dragMode === "touch") finishDrag();
+      }, { passive: true });
+
+      trackClip.addEventListener("touchcancel", () => {
+        if (dragMode === "touch") finishDrag();
+      }, { passive: true });
+
+      // Mouse drag listeners (narrow desktop viewport < 600px)
+      trackClip.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || performance.now() - lastTouchAt < 500) return;
+        beginDrag("mouse", e.clientX, e.clientY, e.target);
       });
-      window.addEventListener("pointercancel", () => clearPressed(true));
-      window.addEventListener("blur", () => clearPressed(true));
+
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging || dragMode !== "mouse") return;
+        moveDrag(e.clientX, e.clientY, e);
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (dragMode === "mouse") finishDrag();
+      });
+
+      // Gentle horizontal trackpad/wheel support on narrow viewports
+      let lastWheelAt = 0;
+      trackClip.addEventListener("wheel", (e) => {
+        if (!isMobile()) return;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now - lastWheelAt < 520) return;
+        lastWheelAt = now;
+        const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
+        goToStop(baseIdx + (e.deltaX > 0 ? 1 : -1));
+      }, { passive: false });
+
+      // Prevent accidental navigation right after finishing a swipe
+      track.addEventListener("click", (e) => {
+        if (didDrag || performance.now() - lastDragEndAt < 260) {
+          e.preventDefault();
+          e.stopPropagation();
+          didDrag = false;
+        }
+      }, true);
+
+      window.addEventListener("blur", () => {
+        if (dragging) finishDrag();
+        clearPressed(true);
+      });
       window.addEventListener("pagehide", () => clearPressed(true));
 
-      let raf = 0;
-      track.addEventListener("scroll", () => {
-        if (pressedCard && Math.abs(track.scrollLeft - pressScrollLeft) > 3) {
-          clearPressed(true);
+      window.addEventListener("resize", () => {
+        stopAnim();
+        if (!isMobile()) {
+          targetStopIdx = 0;
+          applyTransform(0);
+          return;
         }
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          updateState();
-        });
-      }, { passive: true });
-      window.addEventListener("resize", updateState);
-      updateState();
+        const stops = getStops();
+        const idx = Math.max(0, Math.min(stops.length - 1, targetStopIdx));
+        applyTransform(stops[idx]);
+      });
+
+      // Expose read-only diagnostics for QA verification
+      window.__carouselState = () => ({
+        currentX: +currentX.toFixed(2),
+        targetStopIdx,
+        stops: getStops().map((s) => +s.toFixed(1)),
+        maxX: +getMaxX().toFixed(1),
+        dragSpeed: DRAG_SPEED,
+        durationStep1: DURATION_STEP_1,
+        durationStep2: DURATION_STEP_2
+      });
+
+      applyTransform(0);
     })();
   </script>
 </body>
