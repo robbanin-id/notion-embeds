@@ -835,20 +835,29 @@
 
       applyTransform(0);
 
-      // Observe visibility to trigger the gentle 1x peek nudge right when visible
-      if (typeof IntersectionObserver !== "undefined") {
-        const observer = new IntersectionObserver((entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-              observer.disconnect();
-              triggerOneTimePeekNudge();
-              break;
+      // Observe visibility only after card images finish loading so the 1x peek nudge is never missed
+      function attachNudgeObserver() {
+        if (hasNudged || userInteracted) return;
+        if (typeof IntersectionObserver !== "undefined") {
+          const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                observer.disconnect();
+                triggerOneTimePeekNudge();
+                break;
+              }
             }
-          }
-        }, { threshold: [0.5] });
-        observer.observe(wrap);
+          }, { threshold: [0.5] });
+          observer.observe(wrap);
+        } else {
+          triggerOneTimePeekNudge();
+        }
+      }
+
+      if (document.readyState === "complete") {
+        attachNudgeObserver();
       } else {
-        triggerOneTimePeekNudge();
+        window.addEventListener("load", attachNudgeObserver, { once: true });
       }
     })();
   </script>
