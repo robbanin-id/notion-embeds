@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pilih Tipe Keuangan Personal v1 — BASIC (Carousel Large 2-Full + Edge Peek Calm Swipe Light/Dark v6)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-canvas: #ffffff;
+      --btn-bg: rgba(250, 247, 242, 0.95);
+      --btn-border: rgba(9, 41, 17, 0.22);
+      --btn-fg: #0f3d1c;
+      --btn-shadow: 0 3px 10px rgba(9, 41, 17, 0.16);
+      --dot-idle: rgba(42, 83, 60, 0.25);
+      --dot-active: #0f3d1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #191919;
+        --btn-bg: rgba(38, 61, 48, 0.94);
+        --btn-border: rgba(183, 206, 185, 0.38);
+        --btn-fg: #e8f1ec;
+        --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        --dot-idle: rgba(183, 206, 185, 0.24);
+        --dot-active: #b7ceb9;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background: var(--bg-canvas);
+      }
+    }
+    body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 8px 10px;
+    }
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .track-clip {
+      width: 100%;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 185px));
+      justify-content: center;
+      align-items: start;
+      gap: 28px;
+      width: 100%;
+    }
+    .card {
+      display: flex;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 14px;
+      transition: transform 160ms ease, filter 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 8px 16px rgba(15, 61, 28, 0.14));
+    }
+    @media (prefers-color-scheme: dark) {
+      .card:hover {
+        filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+      }
+    }
+    .card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(100vh - 28px);
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .card .img-dark {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .card .img-light {
+        display: none;
+      }
+      .card .img-dark {
+        display: block;
+      }
+    }
+    .nav-btn,
+    .dots {
+      display: none;
+    }
+
+    @media (max-width: 599px) {
+      body {
+        display: block;
+        padding: 0;
+      }
+      .carousel-wrap {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+      .viewport {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+      }
+      .track-clip {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        touch-action: pan-y;
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .track-clip.is-dragging {
+        cursor: grabbing;
+      }
+      .grid {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 7px;
+        width: max-content;
+        height: 100%;
+        margin: 0 auto;
+        padding: 8px 5px 4px 5px;
+        will-change: transform;
+      }
+      /* Reclaim 30px/side of transparent PNG canvas air (1200 -> 1140px, keeping 2px safety buffer each side)
+         so cards stay ~100% as large as Opsi 5/6 while fitting 2 full cards + ~21px peeking next card */
+      .card {
+        flex: 0 0 min(calc((100vw - 40px) / 2), 172px);
+        width: min(calc((100vw - 40px) / 2), 172px);
+        overflow: hidden;
+        border-radius: 0;
+        transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease;
+      }
+      .card:hover {
+        transform: none;
+        filter: none;
+      }
+      .card:active,
+      .card.is-pressed {
+        transform: scale(0.96);
+        filter: drop-shadow(0 4px 10px rgba(15, 61, 28, 0.18)) brightness(0.98);
+      }
+      .card img {
+        flex: 0 0 105.2632%;
+        width: 105.2632%;
+        max-width: none;
+        height: auto;
+        max-height: calc(100vh - 28px);
+      }
+
+      /* Compact floating chevron affordance */
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%) scale(0.9);
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        border: 1px solid var(--btn-border);
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        box-shadow: var(--btn-shadow);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+        z-index: 3;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .nav-btn.prev { left: 3px; }
+      .nav-btn.next { right: 3px; }
+      .carousel-wrap.can-left .nav-btn.prev,
+      .carousel-wrap.can-right .nav-btn.next {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(-50%) scale(1);
+      }
+      .nav-btn:active {
+        transform: translateY(-50%) scale(0.93);
+      }
+      .nav-btn svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        stroke-width: 2.25;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Secondary progress pill indicator */
+      .dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 18px;
+        padding-bottom: 2px;
+        flex-shrink: 0;
+      }
+      .carousel-wrap.no-overflow .dots {
+        visibility: hidden;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        border: 0;
+        padding: 0;
+        background: var(--dot-idle);
+        cursor: pointer;
+        transition: width 240ms ease, background-color 240ms ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dot[aria-current="true"] {
+        width: 18px;
+        background: var(--dot-active);
+      }
+    }
+    @media (max-width: 599px) and (prefers-color-scheme: dark) {
+      .card:active,
+      .card.is-pressed {
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) brightness(1.06);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="carousel-wrap" id="carousel">
+    <div class="viewport">
+      <button class="nav-btn prev" type="button" aria-label="Geser ke kartu sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="nav-btn next" type="button" aria-label="Geser ke kartu berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="track-clip" id="trackClip">
+        <main class="grid" id="track" aria-label="Pilih Tipe Keuangan Personal v1">
+          <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1plus" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PLUS">
+            <img class="img-light" src="./assets/card_plus_robbani_light_v4.png?v=2" alt="Keuangan Personal v1 PLUS">
+            <img class="img-dark" src="./assets/card_plus_robbani_dark_v4.png" alt="Keuangan Personal v1 PLUS">
+          </a>
+          <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1pro" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 PRO">
+            <img class="img-light" src="./assets/card_pro_robbani_light_v4.png" alt="Keuangan Personal v1 PRO">
+            <img class="img-dark" src="./assets/card_pro_robbani_dark_v4.png" alt="Keuangan Personal v1 PRO">
+          </a>
+          <a class="card" href="https://robbatech-id.notion.site/keuanganpersonalv1ultimate" target="_blank" rel="noopener noreferrer" aria-label="Pilih Keuangan Personal v1 ULTIMATE">
+            <img class="img-light" src="./assets/card_ultimate_robbani_light_v4.png?v=2" alt="Keuangan Personal v1 ULTIMATE">
+            <img class="img-dark" src="./assets/card_ultimate_robbani_dark_v4.png" alt="Keuangan Personal v1 ULTIMATE">
+          </a>
+        </main>
+      </div>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
+      <button class="dot" type="button" data-index="0" aria-label="Bagian 1: PLUS dan PRO" aria-current="true"></button>
+      <button class="dot" type="button" data-index="1" aria-label="Bagian 2: PRO dan ULTIMATE" aria-current="false"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const wrap = document.getElementById("carousel");
+      const trackClip = document.getElementById("trackClip");
+      const track = document.getElementById("track");
+      const cards = Array.from(track.querySelectorAll(".card"));
+      const dots = Array.from(document.querySelectorAll("#dots .dot"));
+      const prevBtn = wrap.querySelector(".nav-btn.prev");
+      const nextBtn = wrap.querySelector(".nav-btn.next");
+
+      // Tuned slower, calmer swipe physics (identical to Opsi 5 & Opsi 6)
+      const DRAG_SPEED = 0.68;          // Damped drag tracking (68% of finger travel)
+      const OVERSCROLL_DAMP = 0.22;     // Soft rubber-band resistance at ends
+      const DURATION_REVERT = 400;      // ms to settle back on cancelled swipe
+      const DURATION_STEP_1 = 620;      // ms per 1-step slide (calm ease-out)
+      const STEP_DIST_THRESHOLD = 34;   // px card travel to commit 1 step
+      const STEP_VEL_THRESHOLD = 0.30;  // px/ms gentle flick to commit 1 step
+
+      let currentX = 0;
+      let targetStopIdx = 0;
+      let animRaf = 0;
+      let lastDragEndAt = -1000;
+      let lastTouchAt = -1000;
+      let lastMask = "";
+
+      function isMobile() {
+        return window.innerWidth < 600;
+      }
+
+      function getMaxX() {
+        if (!isMobile()) return 0;
+        return Math.max(0, track.scrollWidth - trackClip.clientWidth);
+      }
+
+      function getStops() {
+        const maxX = getMaxX();
+        return maxX <= 4 ? [0] : [0, maxX];
+      }
+
+      function getClosestStopIndex(stops, x) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        stops.forEach((pos, i) => {
+          const d = Math.abs(pos - x);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        });
+        return bestIdx;
+      }
+
+      function updateEdgeMask(stops, maxX) {
+        if (!isMobile() || maxX <= 4) {
+          if (lastMask !== "") {
+            trackClip.style.webkitMaskImage = "";
+            trackClip.style.maskImage = "";
+            lastMask = "";
+          }
+          return;
+        }
+        const vw = trackClip.clientWidth || window.innerWidth;
+        const cardW = cards[0]?.getBoundingClientRect().width || 167.5;
+        const cs = getComputedStyle(track);
+        const padLeft = parseFloat(cs.paddingLeft) || 5;
+        const gapPx = parseFloat(cs.columnGap || cs.gap) || 7;
+        const peekPx = Math.max(18, vw - (padLeft + cardW * 2 + gapPx * 2));
+        // Keep fade strictly within peeking card + 1px so both full cards stay 100% sharp
+        const fullFade = Math.min(34, Math.round(peekPx + 1));
+
+        let leftFade = 0;
+        if (currentX > 4) {
+          leftFade = currentX < 28 ? Math.round(fullFade * (currentX / 28)) : fullFade;
+        }
+
+        let rightFade = 0;
+        if (currentX < maxX - 4) {
+          const rem = maxX - currentX;
+          rightFade = rem < 28 ? Math.round(fullFade * (rem / 28)) : fullFade;
+        }
+
+        let mask = "none";
+        if (leftFade > 0 && rightFade > 0) {
+          mask = `linear-gradient(to right, transparent 0%, #000 ${leftFade}px, #000 calc(100% - ${rightFade}px), transparent 100%)`;
+        } else if (rightFade > 0) {
+          mask = `linear-gradient(to right, #000 0%, #000 calc(100% - ${rightFade}px), transparent 100%)`;
+        } else if (leftFade > 0) {
+          mask = `linear-gradient(to right, transparent 0%, #000 ${leftFade}px, #000 100%)`;
+        }
+        if (mask !== lastMask) {
+          trackClip.style.webkitMaskImage = mask;
+          trackClip.style.maskImage = mask;
+          lastMask = mask;
+        }
+      }
+
+      function applyTransform(x) {
+        currentX = x;
+        if (isMobile()) {
+          track.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0)`;
+        } else {
+          track.style.transform = "";
+        }
+        updateState();
+      }
+
+      function updateState() {
+        if (!isMobile()) {
+          wrap.classList.remove("can-left", "can-right", "no-overflow");
+          updateEdgeMask([0], 0);
+          return;
+        }
+        const maxX = getMaxX();
+        const stops = getStops();
+        wrap.classList.toggle("no-overflow", maxX <= 4);
+        wrap.classList.toggle("can-left", currentX > 8);
+        wrap.classList.toggle("can-right", currentX < maxX - 8);
+        updateEdgeMask(stops, maxX);
+
+        if (maxX <= 4) {
+          dots.forEach((d, i) => d.setAttribute("aria-current", i === 0 ? "true" : "false"));
+          return;
+        }
+        const activeIdx = getClosestStopIndex(stops, currentX);
+        dots.forEach((d, i) => d.setAttribute("aria-current", i === activeIdx ? "true" : "false"));
+      }
+
+      function stopAnim() {
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function animateTo(destX, duration) {
+        stopAnim();
+        const startX = currentX;
+        const delta = destX - startX;
+        if (Math.abs(delta) < 0.5 || duration <= 0) {
+          applyTransform(destX);
+          return;
+        }
+        const startTime = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          applyTransform(startX + delta * easeOutCubic(t));
+          if (t < 1) {
+            animRaf = requestAnimationFrame(frame);
+          } else {
+            animRaf = 0;
+            applyTransform(destX);
+          }
+        }
+        animRaf = requestAnimationFrame(frame);
+      }
+
+      function goToStop(idx, customDuration) {
+        const stops = getStops();
+        const clamped = Math.max(0, Math.min(stops.length - 1, idx));
+        const distSteps = Math.abs(clamped - getClosestStopIndex(stops, currentX));
+        const dur = customDuration ?? (distSteps >= 1 ? DURATION_STEP_1 : DURATION_REVERT);
+        targetStopIdx = clamped;
+        animateTo(stops[clamped], dur);
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (!isMobile()) return;
+        const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
+        goToStop(baseIdx - 1);
+      });
+      nextBtn.addEventListener("click", () => {
+        if (!isMobile()) return;
+        const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
+        goToStop(baseIdx + 1);
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          if (!isMobile()) return;
+          goToStop(Number(dot.dataset.index || 0));
+        });
+      });
+
+      // Tactile press feedback on narrow/touch viewports without interfering with horizontal drag
+      let pressedCard = null;
+      let pressAt = 0;
+      let releaseTimer = 0;
+
+      function setPressed(card) {
+        clearPressed(true);
+        if (!card) return;
+        pressedCard = card;
+        pressAt = performance.now();
+        card.classList.add("is-pressed");
+      }
+
+      function clearPressed(immediate) {
+        if (releaseTimer) {
+          clearTimeout(releaseTimer);
+          releaseTimer = 0;
+        }
+        if (!pressedCard) return;
+        const target = pressedCard;
+        const elapsed = performance.now() - pressAt;
+        if (immediate || elapsed >= 120) {
+          target.classList.remove("is-pressed");
+          pressedCard = null;
+        } else {
+          releaseTimer = setTimeout(() => {
+            target.classList.remove("is-pressed");
+            if (pressedCard === target) pressedCard = null;
+            releaseTimer = 0;
+          }, 120 - elapsed);
+        }
+      }
+
+      // Unified damped drag engine (Touch for iOS/Android + Mouse for narrow desktop)
+      let dragging = false;
+      let dragMode = null; // "touch" | "mouse"
+      let lockedAxis = null; // "x" | "y" | null
+      let startClientX = 0;
+      let startClientY = 0;
+      let startOffsetX = 0;
+      let startStopIdx = 0;
+      let didDrag = false;
+      let samples = [];
+
+      function recordSample(x) {
+        const now = performance.now();
+        samples.push({ x, t: now });
+        const cutoff = now - 90;
+        while (samples.length > 2 && samples[0].t < cutoff) {
+          samples.shift();
+        }
+      }
+
+      function computeVelocity() {
+        if (samples.length < 2) return 0;
+        const now = performance.now();
+        const first = samples[0];
+        const last = samples[samples.length - 1];
+        if (now - last.t > 120) return 0; // Finger paused before lifting
+        const dt = Math.max(16, last.t - first.t);
+        return (last.x - first.x) / dt; // positive = moving toward next cards (higher X)
+      }
+
+      function beginDrag(mode, clientX, clientY, targetEl) {
+        if (!isMobile() || getMaxX() <= 4) return;
+        stopAnim();
+        dragging = true;
+        dragMode = mode;
+        lockedAxis = null;
+        didDrag = false;
+        startClientX = clientX;
+        startClientY = clientY;
+        startOffsetX = currentX;
+        startStopIdx = getClosestStopIndex(getStops(), currentX);
+        samples = [{ x: currentX, t: performance.now() }];
+        const card = targetEl && targetEl.closest ? targetEl.closest(".card") : null;
+        setPressed(card);
+      }
+
+      function moveDrag(clientX, clientY, evt) {
+        if (!dragging) return;
+        const dx = clientX - startClientX;
+        const dy = clientY - startClientY;
+
+        if (lockedAxis === null) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          if (dragMode === "touch" && Math.abs(dy) > Math.abs(dx) * 1.15) {
+            lockedAxis = "y";
+            dragging = false;
+            clearPressed(true);
+            return;
+          }
+          lockedAxis = "x";
+          didDrag = true;
+          trackClip.classList.add("is-dragging");
+          clearPressed(true);
+        }
+
+        if (lockedAxis === "x") {
+          if (evt && evt.cancelable) evt.preventDefault();
+          const maxX = getMaxX();
+          let nextX = startOffsetX - dx * DRAG_SPEED;
+          if (nextX < 0) {
+            nextX = nextX * OVERSCROLL_DAMP;
+          } else if (nextX > maxX) {
+            nextX = maxX + (nextX - maxX) * OVERSCROLL_DAMP;
+          }
+          applyTransform(nextX);
+          recordSample(nextX);
+        }
+      }
+
+      function finishDrag() {
+        if (!dragging) {
+          clearPressed(false);
+          return;
+        }
+        dragging = false;
+        dragMode = null;
+        trackClip.classList.remove("is-dragging");
+
+        if (lockedAxis !== "x") {
+          clearPressed(false);
+          return;
+        }
+
+        lastDragEndAt = performance.now();
+        clearPressed(true);
+
+        const stops = getStops();
+        const movedX = currentX - startOffsetX;
+        const vel = computeVelocity();
+        const absVel = Math.abs(vel);
+        const absMoved = Math.abs(movedX);
+
+        let destIdx = startStopIdx;
+        let dur = DURATION_REVERT;
+
+        if (absMoved >= STEP_DIST_THRESHOLD || absVel >= STEP_VEL_THRESHOLD) {
+          const dir = (absVel >= STEP_VEL_THRESHOLD ? vel : movedX) > 0 ? 1 : -1;
+          destIdx = Math.max(0, Math.min(stops.length - 1, startStopIdx + dir));
+          dur = destIdx === startStopIdx ? DURATION_REVERT : DURATION_STEP_1;
+        }
+
+        targetStopIdx = destIdx;
+        animateTo(stops[destIdx], dur);
+      }
+
+      // Touch listeners (iOS/Android/Notion WebView)
+      trackClip.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        lastTouchAt = performance.now();
+        const t = e.touches[0];
+        beginDrag("touch", t.clientX, t.clientY, e.target);
+      }, { passive: true });
+
+      trackClip.addEventListener("touchmove", (e) => {
+        if (!dragging || dragMode !== "touch" || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY, e);
+      }, { passive: false });
+
+      trackClip.addEventListener("touchend", () => {
+        if (dragMode === "touch") finishDrag();
+      }, { passive: true });
+
+      trackClip.addEventListener("touchcancel", () => {
+        if (dragMode === "touch") finishDrag();
+      }, { passive: true });
+
+      // Mouse drag listeners (narrow desktop viewport < 600px)
+      trackClip.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || performance.now() - lastTouchAt < 500) return;
+        beginDrag("mouse", e.clientX, e.clientY, e.target);
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging || dragMode !== "mouse") return;
+        moveDrag(e.clientX, e.clientY, e);
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (dragMode === "mouse") finishDrag();
+      });
+
+      // Gentle horizontal trackpad/wheel support on narrow viewports
+      let lastWheelAt = 0;
+      trackClip.addEventListener("wheel", (e) => {
+        if (!isMobile() || getMaxX() <= 4) return;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now - lastWheelAt < 520) return;
+        lastWheelAt = now;
+        const baseIdx = animRaf ? targetStopIdx : getClosestStopIndex(getStops(), currentX);
+        goToStop(baseIdx + (e.deltaX > 0 ? 1 : -1));
+      }, { passive: false });
+
+      // Prevent accidental navigation right after finishing a swipe
+      track.addEventListener("click", (e) => {
+        if (didDrag || performance.now() - lastDragEndAt < 260) {
+          e.preventDefault();
+          e.stopPropagation();
+          didDrag = false;
+        }
+      }, true);
+
+      window.addEventListener("blur", () => {
+        if (dragging) finishDrag();
+        clearPressed(true);
+      });
+      window.addEventListener("pagehide", () => clearPressed(true));
+
+      window.addEventListener("resize", () => {
+        stopAnim();
+        if (!isMobile()) {
+          targetStopIdx = 0;
+          applyTransform(0);
+          return;
+        }
+        const stops = getStops();
+        const idx = Math.max(0, Math.min(stops.length - 1, targetStopIdx));
+        applyTransform(stops[idx]);
+      });
+
+      // Expose read-only diagnostics for QA verification
+      window.__carouselState = () => ({
+        currentX: +currentX.toFixed(2),
+        targetStopIdx,
+        stops: getStops().map((s) => +s.toFixed(1)),
+        maxX: +getMaxX().toFixed(1),
+        mask: lastMask,
+        dragSpeed: DRAG_SPEED,
+        durationStep1: DURATION_STEP_1
+      });
+
+      applyTransform(0);
+    })();
+  </script>
+</body>
+</html>
