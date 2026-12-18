@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Pilih Tipe Keuangan Personal v1 — BASIC (Carousel Native Snap Light/Dark v7)</title>
+  <title>Pilih Tipe Keuangan Personal v1 — BASIC (Carousel Native Snap Light/Dark v7.1)</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -61,7 +61,7 @@
       grid-template-columns: repeat(3, minmax(0, 185px));
       justify-content: center;
       align-items: start;
-      gap: 28px;
+      gap: clamp(12px, 3vw, 28px);
       width: 100%;
     }
     .card {
@@ -71,6 +71,18 @@
       border-radius: 14px;
       transition: transform 160ms ease, filter 160ms ease;
       -webkit-tap-highlight-color: transparent;
+    }
+    .card:focus-visible,
+    .nav-btn:focus-visible {
+      outline: 2px solid var(--dot-active);
+      outline-offset: 2px;
+    }
+    .dot:focus-visible {
+      outline: none;
+    }
+    .dot:focus-visible::before {
+      outline: 2px solid var(--dot-active);
+      outline-offset: 3px;
     }
     @media (hover: hover) and (pointer: fine) {
       .card:hover {
@@ -94,7 +106,7 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: calc(100vh - 28px);
+      max-height: calc(100vh - 30px);
       object-fit: contain;
       user-select: none;
       -webkit-user-drag: none;
@@ -153,23 +165,19 @@
         width: min(calc((100vw - 40px) / 2), 172px);
         overflow: hidden;
         border-radius: 0;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-        transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      /* Safe centering when 3 cards fit without overflow (540-599px) without clipping left on narrow phones */
-      .card:first-child {
-        margin-left: auto;
-      }
-      .card:last-child {
-        margin-right: auto;
-      }
-      /* Exact 2 stops for 3 cards: [0] start (= 0), [1] none, [2] end (= maxScroll) */
-      .card:nth-child(2) {
         scroll-snap-align: none;
         scroll-snap-stop: normal;
+        transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .card:nth-child(3) {
+      /* Safe centering when 3 cards fit without overflow (540-599px) without clipping left on narrow phones
+         + Exact 2 stops for 3 cards: card 1 start (0), card 2 none, card 3 end (maxScroll) */
+      .card:first-of-type {
+        margin-left: auto;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .card:last-of-type {
+        margin-right: auto;
         scroll-snap-align: end;
         scroll-snap-stop: always;
       }
@@ -192,7 +200,7 @@
         width: 105.2632%;
         max-width: none;
         height: auto;
-        max-height: calc(100vh - 28px);
+        max-height: calc(100vh - 34px);
       }
 
       /* Static compositor-only edge fade overlays (zero mask-image, zero per-frame repaints) */
@@ -201,7 +209,7 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        width: 22px;
+        width: 18px;
         pointer-events: none;
         z-index: 2;
         opacity: 0;
@@ -263,31 +271,44 @@
         stroke-linejoin: round;
       }
 
-      /* Secondary progress pill indicator */
+      /* Secondary progress pill indicator with accessible >= 24x22px touch targets */
       .dots {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        height: 18px;
-        padding-bottom: 2px;
+        gap: 0;
+        height: 22px;
         flex-shrink: 0;
       }
       .carousel-wrap.no-overflow .dots {
         visibility: hidden;
       }
       .dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 22px;
+        margin: 0 -4px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dot::before {
+        content: "";
+        display: block;
         width: 6px;
         height: 6px;
         border-radius: 999px;
-        border: 0;
-        padding: 0;
         background: var(--dot-idle);
-        cursor: pointer;
         transition: background-color 180ms ease;
-        -webkit-tap-highlight-color: transparent;
       }
       .dot[aria-current="true"] {
+        width: 36px;
+      }
+      .dot[aria-current="true"]::before {
         width: 18px;
         background: var(--dot-active);
       }
@@ -326,10 +347,10 @@
         </a>
       </main>
     </div>
-    <div class="dots" id="dots" role="tablist" aria-label="Posisi kartu">
+    <nav class="dots" id="dots" aria-label="Posisi kartu">
       <button class="dot" type="button" data-index="0" aria-label="Bagian 1: PLUS dan PRO" aria-current="true"></button>
       <button class="dot" type="button" data-index="1" aria-label="Bagian 2: PRO dan ULTIMATE" aria-current="false"></button>
-    </div>
+    </nav>
   </div>
 
   <script>
@@ -352,6 +373,15 @@
       let prevFadeLeft = null;
       let prevFadeRight = null;
       let prevActiveIdx = -1;
+
+      // Rapid button-click target tracking (prevents rapid clicks from being swallowed)
+      let pendingTargetIdx = null;
+      let pendingTargetUntil = 0;
+
+      function clearPendingTarget() {
+        pendingTargetIdx = null;
+        pendingTargetUntil = 0;
+      }
 
       function measure() {
         mobileMode = window.innerWidth < 600;
@@ -377,6 +407,14 @@
         return bestIdx;
       }
 
+      function getBaseStopIndex() {
+        if (pendingTargetIdx !== null && performance.now() < pendingTargetUntil && pendingTargetIdx < stops.length) {
+          return pendingTargetIdx;
+        }
+        clearPendingTarget();
+        return getClosestStopIndex(track.scrollLeft);
+      }
+
       function syncUI() {
         if (!mobileMode) {
           if (prevNoOverflow !== false) { wrap.classList.remove("no-overflow"); prevNoOverflow = false; }
@@ -393,6 +431,7 @@
           prevNoOverflow = noOverflow;
         }
         if (noOverflow) {
+          clearPendingTarget();
           if (prevCanLeft !== false) { wrap.classList.remove("can-left"); prevCanLeft = false; }
           if (prevCanRight !== false) { wrap.classList.remove("can-right"); prevCanRight = false; }
           if (prevFadeLeft !== false) { wrap.classList.remove("fade-left"); prevFadeLeft = false; }
@@ -405,6 +444,13 @@
         }
 
         const x = track.scrollLeft;
+        if (pendingTargetIdx !== null) {
+          const targetX = stops[pendingTargetIdx];
+          if (targetX === undefined || Math.abs(x - targetX) <= 2 || performance.now() >= pendingTargetUntil) {
+            clearPendingTarget();
+          }
+        }
+
         const canLeft = x > 8;
         const canRight = x < maxScroll - 8;
         const activeIdx = getClosestStopIndex(x);
@@ -422,14 +468,16 @@
       function goToStop(idx) {
         if (!mobileMode || maxScroll <= 4) return;
         const clamped = Math.max(0, Math.min(stops.length - 1, idx));
+        pendingTargetIdx = clamped;
+        pendingTargetUntil = performance.now() + 700;
         track.scrollTo({ left: stops[clamped], behavior: "smooth" });
       }
 
       prevBtn.addEventListener("click", () => {
-        goToStop(getClosestStopIndex(track.scrollLeft) - 1);
+        goToStop(getBaseStopIndex() - 1);
       });
       nextBtn.addEventListener("click", () => {
-        goToStop(getClosestStopIndex(track.scrollLeft) + 1);
+        goToStop(getBaseStopIndex() + 1);
       });
       dots.forEach((dot) => {
         dot.addEventListener("click", () => goToStop(Number(dot.dataset.index || 0)));
@@ -454,7 +502,8 @@
       }
 
       track.addEventListener("touchstart", (e) => {
-        if (!mobileMode || maxScroll <= 4 || e.touches.length !== 1) return;
+        clearPendingTarget();
+        if (!mobileMode || e.touches.length !== 1) return;
         clearPress();
         const card = e.target && e.target.closest ? e.target.closest(".card") : null;
         if (!card) return;
@@ -479,6 +528,7 @@
         }
       }, { passive: true });
 
+      track.addEventListener("wheel", clearPendingTarget, { passive: true });
       track.addEventListener("touchend", clearPress, { passive: true });
       track.addEventListener("touchcancel", clearPress, { passive: true });
       window.addEventListener("blur", clearPress);
@@ -495,6 +545,7 @@
       }, { passive: true });
 
       function onResize() {
+        clearPendingTarget();
         measure();
         syncUI();
       }
@@ -505,7 +556,7 @@
 
       // Read-only diagnostics for automated QA verification
       window.__carouselState = () => ({
-        engine: "native-scroll-snap-v7",
+        engine: "native-scroll-snap-v7.1",
         currentX: +track.scrollLeft.toFixed(2),
         activeStopIdx: getClosestStopIndex(track.scrollLeft),
         stops: stops.map((s) => +s.toFixed(1)),
