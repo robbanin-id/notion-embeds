@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Preview Desktop — Keuangan Personal v1 [PRO] | RobbaTech</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-canvas: #ffffff;
+      --card-bg: #f8f8f8;
+      --win-bg: #ffffff;
+      --win-bar: #f1f3f1;
+      --win-border: #dce1dc;
+      --text-main: #111111;
+      --text-muted: #525a54;
+      --accent: #0f3d1c;
+      --accent-fg: #ffffff;
+      --soft-bg: #e8f1ec;
+      --soft-fg: #0f3d1c;
+      --url-bg: #e6eae7;
+      --btn-bg: rgba(250, 247, 242, 0.97);
+      --btn-border: rgba(15, 61, 28, 0.22);
+      --btn-fg: #0f3d1c;
+      --btn-shadow: 0 3px 10px rgba(9, 41, 17, 0.16);
+      --tab-bg: #f3f5f3;
+      --tab-border: rgba(20, 20, 20, 0.10);
+      --tab-fg: #3b443e;
+      --counter-bg: rgba(18, 18, 18, 0.84);
+      --counter-fg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #191919;
+        --card-bg: #383836;
+        --win-bg: #191919;
+        --win-bar: #252524;
+        --win-border: #4e4e4b;
+        --text-main: #ffffff;
+        --text-muted: #ced4cf;
+        --accent: #8ec49e;
+        --accent-fg: #102617;
+        --soft-bg: #263d30;
+        --soft-fg: #d7eadd;
+        --url-bg: #323230;
+        --btn-bg: rgba(38, 61, 48, 0.97);
+        --btn-border: rgba(183, 206, 185, 0.36);
+        --btn-fg: #e8f1ec;
+        --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.50);
+        --tab-bg: #2a2a28;
+        --tab-border: rgba(255, 255, 255, 0.12);
+        --tab-fg: #cfd5d0;
+        --counter-bg: rgba(15, 15, 15, 0.88);
+        --counter-fg: #f4f6f4;
+      }
+      html, body {
+        background: var(--bg-canvas);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px;
+    }
+    .preview-shell {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Main 16:9 Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--tab-border);
+      flex-shrink: 0;
+    }
+    /* Native OS horizontal scroll + mandatory snap (NO scroll-behavior: smooth in CSS!) */
+    .track {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+    .track.dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+    .track::-webkit-scrollbar {
+      display: none;
+    }
+    .slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: var(--card-bg);
+      overflow: hidden;
+    }
+    .slide picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .slide > picture > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    /* Slide 3 Hybrid GIF Layer: sits pixel-flush over the exact inner window viewport of slide-03! */
+    /* Inner window box in 1920x1080: x=86 (4.48%), y=260 (24.07%), w=1748 (91.04%), h=776 (71.85%) */
+    .gif-viewport {
+      position: absolute;
+      left: 4.58%;
+      top: 24.07%;
+      width: 90.84%;
+      height: 71.85%;
+      overflow: hidden;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      background: var(--win-bg);
+      pointer-events: none;
+      transition: opacity 160ms ease;
+    }
+    .slide.gif-paused .gif-viewport {
+      opacity: 0;
+    }
+    .gif-viewport img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Live GIF vs Static toggle chip (Slide 3 only) */
+    .gif-toggle {
+      position: absolute;
+      top: 3.8%;
+      right: 18.8%;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: var(--btn-shadow);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 120ms ease, background-color 140ms ease;
+    }
+    .gif-toggle:active {
+      transform: scale(0.96);
+    }
+    .gif-toggle:focus-visible,
+    .nav-btn:focus-visible,
+    .chapter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .gif-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #16a34a;
+      flex-shrink: 0;
+    }
+    .slide.gif-paused .gif-dot {
+      background: var(--text-muted);
+    }
+
+    /* Top-right counter pill (opaque, NO backdrop-filter) */
+    .counter {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--counter-bg);
+      color: var(--counter-fg);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Floating Prev/Next buttons (opaque fill, NO backdrop-filter) */
+    .nav-btn {
+      position: absolute;
+      top: 52%;
+      transform: translateY(-50%) scale(0.94);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      box-shadow: var(--btn-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-btn.prev { left: 10px; }
+    .nav-btn.next { right: 10px; }
+    .preview-shell.can-prev .nav-btn.prev,
+    .preview-shell.can-next .nav-btn.next {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+    .nav-btn:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Chapter Switcher Bar (4 interactive chapter buttons with thumbnail-style affordance) */
+    .chapters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .chapter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--tab-border);
+      background: var(--tab-bg);
+      color: var(--tab-fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 110ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chapter-btn:active {
+      transform: scale(0.98);
+    }
+    .chapter-btn[aria-current="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 700;
+    }
+    .ch-num {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .chapter-btn[aria-current="true"] .ch-num {
+      opacity: 0.92;
+    }
+    .ch-badge {
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--soft-bg);
+      color: var(--soft-fg);
+    }
+    .chapter-btn[aria-current="true"] .ch-badge {
+      background: rgba(255, 255, 255, 0.20);
+      color: var(--accent-fg);
+    }
+
+    @media (max-width: 639px) {
+      .preview-shell { gap: 7px; }
+      .stage { border-radius: 9px; }
+      .nav-btn { width: 28px; height: 28px; }
+      .nav-btn.prev { left: 6px; }
+      .nav-btn.next { right: 6px; }
+      .nav-btn svg { width: 14px; height: 14px; }
+      .counter { bottom: 6px; right: 8px; padding: 2px 7px; font-size: 10px; }
+      .gif-toggle { top: 3%; right: 20%; height: 22px; padding: 0 7px; font-size: 9.5px; }
+      .chapters { gap: 5px; }
+      .chapter-btn {
+        min-height: 34px;
+        padding: 4px 5px;
+        font-size: 10.5px;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .ch-num { display: none; }
+      .ch-badge { font-size: 8.5px; padding: 0 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-shell can-next" id="shell" tabindex="0" aria-roledescription="carousel" aria-label="Preview Desktop Keuangan Personal v1 PRO">
+    <div class="stage">
+      <div class="counter" id="counter" aria-live="polite">1 / 4</div>
+      <button class="nav-btn prev" type="button" aria-label="Slide sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="nav-btn next" type="button" aria-label="Slide berikutnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div class="track" id="track">
+        <!-- Slide 1: Rangkuman -->
+        <div class="slide" data-index="0">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/pro-preview-slide-01-rangkuman-dark.webp?v=2">
+            <img src="./assets/pro-preview-slide-01-rangkuman-light.webp?v=2" width="1440" height="810" decoding="async" alt="01 Rangkuman Arus Kas Keuangan Personal v1 PRO">
+          </picture>
+        </div>
+
+        <!-- Slide 2: Saldo Akun/Dompet -->
+        <div class="slide" data-index="1">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/pro-preview-slide-02-dompet-dark.webp?v=2">
+            <img src="./assets/pro-preview-slide-02-dompet-light.webp?v=2" width="1440" height="810" decoding="async" alt="02 Saldo Akun dan Dompet Keuangan Personal v1 PRO">
+          </picture>
+        </div>
+
+        <!-- Slide 3: Catat Cepat Otomatis (Hybrid Static Frame + Live Light/Dark GIF) -->
+        <div class="slide" id="slide-gif" data-index="2">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/pro-preview-slide-03-transaksi-dark.webp?v=2">
+            <img src="./assets/pro-preview-slide-03-transaksi-light.webp?v=2" width="1440" height="810" decoding="async" alt="03 Catat Cepat Otomatis Keuangan Personal v1 PRO">
+          </picture>
+          <div class="gif-viewport" aria-hidden="true">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="./assets/pro-preview-slide-03-catat-cepat-dark.gif?v=2">
+              <img src="./assets/pro-preview-slide-03-catat-cepat-light.gif?v=2" width="1120" height="498" decoding="async" alt="">
+            </picture>
+          </div>
+          <button class="gif-toggle" id="gifToggle" type="button" aria-pressed="true" aria-label="Beralih antara animasi GIF dan tampilan statis">
+            <span class="gif-dot"></span>
+            <span id="gifToggleLabel">Demo GIF</span>
+          </button>
+        </div>
+
+        <!-- Slide 4: CTA PRO Best Value + Jalur Upgrade ULTIMATE -->
+        <div class="slide" data-index="3">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/pro-preview-slide-04-cta-dark.webp?v=2">
+            <img src="./assets/pro-preview-slide-04-cta-light.webp?v=2" width="1440" height="810" decoding="async" alt="04 Ambil PRO Best Value dan Jalur Upgrade ULTIMATE">
+          </picture>
+        </div>
+      </div>
+    </div>
+
+    <nav class="chapters" id="chapters" aria-label="Pilih bagian preview">
+      <button class="chapter-btn" type="button" data-index="0" aria-current="true">
+        <span class="ch-num">01</span><span>Rangkuman</span>
+      </button>
+      <button class="chapter-btn" type="button" data-index="1" aria-current="false">
+        <span class="ch-num">02</span><span>Akun/Dompet</span>
+      </button>
+      <button class="chapter-btn" type="button" data-index="2" aria-current="false">
+        <span class="ch-num">03</span><span>Catat Cepat</span><span class="ch-badge">GIF</span>
+      </button>
+      <button class="chapter-btn" type="button" data-index="3" aria-current="false">
+        <span class="ch-num">04</span><span>Ambil PRO</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const shell = document.getElementById("shell");
+      const track = document.getElementById("track");
+      const counter = document.getElementById("counter");
+      const slides = Array.from(track.querySelectorAll(".slide"));
+      const btns = Array.from(document.querySelectorAll("#chapters .chapter-btn"));
+      const prevBtn = shell.querySelector(".nav-btn.prev");
+      const nextBtn = shell.querySelector(".nav-btn.next");
+      const slideGif = document.getElementById("slide-gif");
+      const gifToggle = document.getElementById("gifToggle");
+      const gifToggleLabel = document.getElementById("gifToggleLabel");
+
+      let slideWidth = track.clientWidth || 1;
+      let current = 0;
+      let lastRendered = -1;
+      let pendingTargetIdx = null;
+      let pendingTimer = 0;
+
+      function measure() {
+        slideWidth = track.clientWidth || 1;
+      }
+
+      function renderUI(idx) {
+        if (idx === lastRendered) return;
+        lastRendered = idx;
+        counter.textContent = `${idx + 1} / ${slides.length}`;
+        shell.classList.toggle("can-prev", idx > 0);
+        shell.classList.toggle("can-next", idx < slides.length - 1);
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].setAttribute("aria-current", i === idx ? "true" : "false");
+        }
+      }
+
+      function syncFromScroll() {
+        const idx = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / slideWidth)));
+        current = idx;
+        if (pendingTargetIdx !== null && idx === pendingTargetIdx) {
+          pendingTargetIdx = null;
+          clearTimeout(pendingTimer);
+        }
+        renderUI(pendingTargetIdx !== null ? pendingTargetIdx : idx);
+      }
+
+      function clearPending() {
+        pendingTargetIdx = null;
+        clearTimeout(pendingTimer);
+      }
+
+      function goTo(idx) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        pendingTargetIdx = clamped;
+        clearTimeout(pendingTimer);
+        pendingTimer = setTimeout(() => { pendingTargetIdx = null; syncFromScroll(); }, 700);
+        renderUI(clamped);
+        track.scrollTo({ left: clamped * slideWidth, behavior: "smooth" });
+      }
+
+      function step(delta) {
+        const base = pendingTargetIdx !== null ? pendingTargetIdx : current;
+        goTo(base + delta);
+      }
+
+      prevBtn.addEventListener("click", () => step(-1));
+      nextBtn.addEventListener("click", () => step(1));
+      btns.forEach((b) => {
+        b.addEventListener("click", () => goTo(Number(b.dataset.index || 0)));
+      });
+      shell.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      });
+
+      // Live GIF vs Static screenshot toggle on Slide 3
+      gifToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const paused = slideGif.classList.toggle("gif-paused");
+        gifToggle.setAttribute("aria-pressed", paused ? "false" : "true");
+        gifToggleLabel.textContent = paused ? "Statis" : "Demo GIF";
+      });
+
+      // Desktop mouse drag-to-swipe without interfering with native touch scrolling
+      let dragging = false;
+      let startX = 0;
+      let startScroll = 0;
+      track.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        if (e.target.closest("button")) return;
+        clearPending();
+        dragging = true;
+        startX = e.clientX;
+        startScroll = track.scrollLeft;
+        track.classList.add("dragging");
+        track.setPointerCapture(e.pointerId);
+      });
+      track.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        track.scrollLeft = startScroll - (e.clientX - startX);
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        dragging = false;
+        track.classList.remove("dragging");
+        let target = Math.round(track.scrollLeft / slideWidth);
+        if (Math.abs(dx) > 40) {
+          target = dx < 0 ? current + 1 : current - 1;
+        }
+        goTo(target);
+      }
+      track.addEventListener("pointerup", endDrag);
+      track.addEventListener("pointercancel", endDrag);
+
+      track.addEventListener("touchstart", clearPending, { passive: true });
+      track.addEventListener("wheel", clearPending, { passive: true });
+
+      let raf = 0;
+      track.addEventListener("scroll", () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          syncFromScroll();
+        });
+      }, { passive: true });
+
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => {
+          clearPending();
+          measure();
+          track.scrollTo({ left: current * slideWidth, behavior: "auto" });
+          syncFromScroll();
+        }).observe(track);
+      }
+
+      measure();
+      renderUI(0);
+    })();
+  </script>
+</body>
+</html>
