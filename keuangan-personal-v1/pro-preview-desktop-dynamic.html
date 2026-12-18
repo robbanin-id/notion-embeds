@@ -84,10 +84,13 @@
       gap: 10px;
     }
 
-    /* Main 16:9 Stage */
+    /* Main 16:9 Stage (viewport-clamped so chapter bar is ALWAYS visible at any Notion iframe size) */
     .stage {
       position: relative;
       width: 100%;
+      max-height: calc(100vh - 58px);
+      max-width: calc((100vh - 58px) * 16 / 9);
+      margin: 0 auto;
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
@@ -278,6 +281,8 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       width: 100%;
+      max-width: calc((100vh - 58px) * 16 / 9);
+      margin: 0 auto;
       flex-shrink: 0;
     }
     .chapter-btn {
